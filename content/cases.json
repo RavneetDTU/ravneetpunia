@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "id": "digilocker",
+      "problem": "Activation",
+      "product": "DigiLocker",
+      "goal": "More new users fetch their first document within 24 hours.",
+      "status": "soon",
+      "statusLabel": "In research",
+      "cta": "Coming soon"
+    },
+    {
+      "id": "bookmyshow",
+      "problem": "Funnel conversion",
+      "product": "BookMyShow",
+      "goal": "Fewer drop-offs between seat selection and payment.",
+      "status": "soon",
+      "statusLabel": "In research",
+      "cta": "Coming soon"
+    },
+    {
+      "id": "urban-company",
+      "problem": "Referral",
+      "product": "Urban Company",
+      "goal": "A referral program people actually use for trusted services.",
+      "status": "soon",
+      "statusLabel": "In research",
+      "cta": "Coming soon"
+    },
+    {
+      "id": "cultfit",
+      "problem": "Retention D7/D30",
+      "product": "Cult.fit",
+      "goal": "Keep new members past the first 2–4 weeks.",
+      "status": "soon",
+      "statusLabel": "In research",
+      "cta": "Coming soon"
+    }
+  ]
+}

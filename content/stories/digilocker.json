@@ -1,0 +1,63 @@
+{
+  "id": "digilocker",
+  "title": "DigiLocker",
+  "tag": "Activation",
+  "minutes": 5,
+  "outcomeFrame": 8,
+  "frames": [
+    {
+      "stage": "1 · Hook",
+      "text": "Case studies are long reads. This one takes 5 minutes. Ready?",
+      "visual": { "type": "image", "alt": "Main visual: screenshot, wireframe, chart or short video" },
+      "pose": "wave"
+    },
+    {
+      "stage": "2 · Context",
+      "text": "[What DigiLocker is, who uses it, and why activation matters.]",
+      "visual": { "type": "image", "alt": "Main visual: screenshot, wireframe, chart or short video" },
+      "pose": "talk"
+    },
+    {
+      "stage": "3 · Goal",
+      "text": "[Goal: more new users fetch their first document within 24 hours.]",
+      "visual": { "type": "image", "alt": "Main visual: screenshot, wireframe, chart or short video" },
+      "pose": "point"
+    },
+    {
+      "stage": "4 · Journey",
+      "text": "[Here is every screen a new user sees, from install to first document.]",
+      "visual": { "type": "wireframe", "alt": "Main visual: screenshot, wireframe, chart or short video" },
+      "pose": "walk"
+    },
+    {
+      "stage": "5 · Blocker",
+      "text": "[The biggest blocker I found, and the evidence behind it.]",
+      "visual": { "type": "chart", "alt": "Main visual: screenshot, wireframe, chart or short video" },
+      "pose": "think"
+    },
+    {
+      "stage": "6 · Options",
+      "text": "[Three ways to fix it, and why I picked this one.]",
+      "visual": { "type": "image", "alt": "Main visual: screenshot, wireframe, chart or short video" },
+      "pose": "choose"
+    },
+    {
+      "stage": "7 · Solution",
+      "text": "[Before vs after: my wireframe.]",
+      "visual": { "type": "wireframe", "alt": "Main visual: screenshot, wireframe, chart or short video" },
+      "pose": "sketch"
+    },
+    {
+      "stage": "8 · Metrics",
+      "text": "[Primary, supporting and guardrail metrics.]",
+      "visual": { "type": "chart", "alt": "Main visual: screenshot, wireframe, chart or short video" },
+      "pose": "chart"
+    },
+    {
+      "stage": "9 · Outcome",
+      "text": "[What I would test first, the risks, and what I learned.]",
+      "visual": { "type": "image", "alt": "Main visual: screenshot, wireframe, chart or short video" },
+      "pose": "done"
+    }
+  ]
+}
