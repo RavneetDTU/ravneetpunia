@@ -3,61 +3,39 @@
   "title": "DigiLocker",
   "tag": "Activation",
   "minutes": 5,
-  "outcomeFrame": 8,
+  "readUrl": "/case-studies/digilocker.html",
+  "outcomeStage": "Outcome",
+  "img": "/assets/img/case-studies/digilocker/",
   "frames": [
-    {
-      "stage": "1 · Hook",
-      "text": "Case studies are long reads. This one takes 5 minutes. Ready?",
-      "visual": { "type": "image", "alt": "Main visual: screenshot, wireframe, chart or short video" },
-      "pose": "wave"
-    },
-    {
-      "stage": "2 · Context",
-      "text": "[What DigiLocker is, who uses it, and why activation matters.]",
-      "visual": { "type": "image", "alt": "Main visual: screenshot, wireframe, chart or short video" },
-      "pose": "talk"
-    },
-    {
-      "stage": "3 · Goal",
-      "text": "[Goal: more new users fetch their first document within 24 hours.]",
-      "visual": { "type": "image", "alt": "Main visual: screenshot, wireframe, chart or short video" },
-      "pose": "point"
-    },
-    {
-      "stage": "4 · Journey",
-      "text": "[Here is every screen a new user sees, from install to first document.]",
-      "visual": { "type": "wireframe", "alt": "Main visual: screenshot, wireframe, chart or short video" },
-      "pose": "walk"
-    },
-    {
-      "stage": "5 · Blocker",
-      "text": "[The biggest blocker I found, and the evidence behind it.]",
-      "visual": { "type": "chart", "alt": "Main visual: screenshot, wireframe, chart or short video" },
-      "pose": "think"
-    },
-    {
-      "stage": "6 · Options",
-      "text": "[Three ways to fix it, and why I picked this one.]",
-      "visual": { "type": "image", "alt": "Main visual: screenshot, wireframe, chart or short video" },
-      "pose": "choose"
-    },
-    {
-      "stage": "7 · Solution",
-      "text": "[Before vs after: my wireframe.]",
-      "visual": { "type": "wireframe", "alt": "Main visual: screenshot, wireframe, chart or short video" },
-      "pose": "sketch"
-    },
-    {
-      "stage": "8 · Metrics",
-      "text": "[Primary, supporting and guardrail metrics.]",
-      "visual": { "type": "chart", "alt": "Main visual: screenshot, wireframe, chart or short video" },
-      "pose": "chart"
-    },
-    {
-      "stage": "9 · Outcome",
-      "text": "[What I would test first, the risks, and what I learned.]",
-      "visual": { "type": "image", "alt": "Main visual: screenshot, wireframe, chart or short video" },
-      "pose": "done"
-    }
+    { "stage": "Hook", "pose": "wave", "text": "Case studies are long. This one takes 5 minutes. Let's fix DigiLocker's first day.", "visual": { "type": "image", "src": "after/04-home.webp", "alt": "Redesigned DigiLocker home screen" } },
+    { "stage": "Context", "pose": "point", "text": "DigiLocker keeps your official documents on your phone: Aadhaar, PAN, driving licence, marksheets.", "visual": { "type": "image", "src": "before/13-home-logged-in.webp", "alt": "DigiLocker home after login today" } },
+    { "stage": "Context", "pose": "think", "text": "Many people don't install it by choice. One reviewer said an exam agency made it mandatory. They come for one document, now.", "visual": { "type": "image", "src": "evidence/play-store-reviews.webp", "alt": "Summary of Play Store reviews" } },
+    { "stage": "Goal", "pose": "think", "visual": { "type": "quiz", "question": "After login, Aadhaar appears in your locker automatically. So what should 'activation' mean?", "options": ["The user logs in", "The user sees their Aadhaar", "The user fetches one more document"], "answer": 2, "explain": "Aadhaar is free. The first real win is a document the user asked for." } },
+    { "stage": "Goal", "pose": "point", "text": "Activation = a new user fetches at least 1 document beyond Aadhaar within 24 hours.", "visual": { "type": "image", "src": "after/04-home.webp", "alt": "Home screen with 'Get your next document'" } },
+    { "stage": "Method", "pose": "neutral", "text": "I installed it as a new user, captured all 25 screens, and read 11 recent 1–2★ Play Store reviews.", "visual": { "type": "image", "src": "evidence/play-store-reviews.webp", "alt": "Review themes: fetch failures 8 of 11, login 3 of 11, unclear errors 3 of 11" } },
+    { "stage": "Method", "pose": "neutral", "draft": true, "text": "[DRAFT] What users told me in interviews.", "visual": { "type": "image", "src": "evidence/play-store-reviews.webp", "alt": "" } },
+    { "stage": "Journey", "pose": "point", "text": "Before login, a new user passes 5 screens. Screen 1: pick a language.", "visual": { "type": "image", "src": "before/01-language.webp", "alt": "Language selection grid" } },
+    { "stage": "Blocker", "pose": "think", "text": "A long grid of languages. Most people need one of two or three.", "visual": { "type": "image", "src": "before/01-language.webp", "alt": "Language selection grid" } },
+    { "stage": "Blocker", "pose": "think", "text": "Three generic slides. None answers the real question: why should I trust this with my Aadhaar?", "visual": { "type": "image", "src": "before/02-slide-secure.webp", "alt": "Onboarding slide 'Secure'" } },
+    { "stage": "Blocker", "pose": "shocked", "text": "Then a home screen with 21 categories. I haven't even logged in yet.", "visual": { "type": "image", "src": "before/06-guest-home-full.webp", "alt": "Guest home with 21 categories" } },
+    { "stage": "Blocker", "pose": "think", "text": "The 'trust' section is a statistics dashboard. It talks about DigiLocker, not about me.", "visual": { "type": "image", "src": "before/07-statistics.webp", "alt": "National statistics dashboard" } },
+    { "stage": "Blocker", "pose": "think", "text": "Accessibility options exist, but they hide inside web pages.", "visual": { "type": "image", "src": "before/09-accessibility.webp", "alt": "Accessibility options panel" } },
+    { "stage": "Blocker", "pose": "think", "text": "Login asks for Aadhaar or my SIM, with no reason why. 3 of 11 reviews were login failures.", "visual": { "type": "image", "src": "before/11-login-aadhaar.webp", "alt": "Login screen asking for Aadhaar" } },
+    { "stage": "Blocker", "pose": "think", "text": "After login, my documents compete with Authenticator, Drive and more. Several didn't apply to me.", "visual": { "type": "image", "src": "before/13-home-logged-in.webp", "alt": "Logged-in home with utility grid" } },
+    { "stage": "Blocker", "pose": "shocked", "text": "I tapped a document. A pop-up said the service was unavailable. 8 of 11 reviews say the same.", "visual": { "type": "image", "src": "before/25-issued-error.webp", "alt": "Generic 'service currently unavailable' pop-up" } },
+    { "stage": "Insight", "pose": "point", "text": "The documents people want second, driving licence and RC, fail most. Activation breaks exactly there.", "visual": { "type": "image", "src": "evidence/play-store-reviews.webp", "alt": "Fetch failures are 8 of 11 reviews" } },
+    { "stage": "Prioritise", "pose": "think", "visual": { "type": "quiz", "question": "Which fix moves activation the most?", "options": ["Prettier onboarding slides", "Fewer categories on the guest home", "Handling fetch failures better"], "answer": 2, "explain": "Fetch failures hit the exact moment of activation. I scored them highest on reach and pain." } },
+    { "stage": "Options", "pose": "point", "text": "The app team can't fix the issuers' servers. But the app can stop surprising users.", "visual": { "type": "image", "src": "after/05-service-down.webp", "alt": "Service-down sheet" } },
+    { "stage": "Redesign", "pose": "happy", "text": "1. Language first: three smart suggestions, with accessibility on the same screen.", "visual": { "type": "image", "src": "after/01-welcome.webp", "alt": "Redesigned welcome screen", "before": "before/01-language.webp" } },
+    { "stage": "Redesign", "pose": "happy", "text": "2. One trust screen: legally valid, straight from the issuers, you stay in control.", "visual": { "type": "image", "src": "after/02-why-digilocker.webp", "alt": "Why DigiLocker screen", "before": "before/02-slide-secure.webp" } },
+    { "stage": "Redesign", "pose": "happy", "text": "3. Login comes after language, explains why, and recovery is one tap away.", "visual": { "type": "image", "src": "after/03-login.webp", "alt": "Redesigned login", "before": "before/12-login-sim.webp" } },
+    { "stage": "Redesign", "pose": "happy", "text": "4. Home shows my documents and my next document, with live service status.", "visual": { "type": "image", "src": "after/04-home.webp", "alt": "Personalised home", "before": "before/13-home-logged-in.webp" } },
+    { "stage": "Redesign", "pose": "point", "text": "5. If an issuer is down, say so before the tap. Then offer 'Notify me when it's back'.", "visual": { "type": "image", "src": "after/05-service-down.webp", "alt": "Service-down sheet", "before": "before/25-issued-error.webp" } },
+    { "stage": "Redesign", "pose": "happy", "text": "6. Everything else moves to More services, filtered by state. What doesn't apply is hidden.", "visual": { "type": "image", "src": "after/06-more-services.webp", "alt": "More services screen", "before": "before/06-guest-home-full.webp" } },
+    { "stage": "Metrics", "pose": "point", "text": "Primary: activation. Supporting: login success, notify-me return rate. Guardrails: login drop-off, support tickets.", "visual": { "type": "image", "src": "after/04-home.webp", "alt": "Personalised home" } },
+    { "stage": "Rollout", "pose": "neutral", "text": "A/B test with 10% of new Android users for 2 weeks. Ship the status badge and Notify me first.", "visual": { "type": "image", "src": "after/05-service-down.webp", "alt": "Service-down sheet" } },
+    { "stage": "Outcome", "pose": "happy", "text": "In one line: get new users to their second document, and be honest when an issuer fails.", "visual": { "type": "image", "src": "after/04-home.webp", "alt": "Personalised home" } },
+    { "stage": "Risks", "pose": "think", "text": "Risks: personalising uses Aadhaar data, so it needs consent. And a wrong 'down' badge would hurt trust.", "visual": { "type": "image", "src": "after/04-home.webp", "alt": "Personalised home" } },
+    { "stage": "End", "pose": "wave", "text": "Thanks for playing! Want the details? Read the full case study.", "visual": { "type": "image", "src": "after/01-welcome.webp", "alt": "Redesigned welcome screen" }, "cta": { "label": "Read the full case study", "href": "/case-studies/digilocker.html" } }
   ]
 }

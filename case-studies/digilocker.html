@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DigiLocker: getting new users to their second document — Ravneet</title>
+    <meta
+      name="description"
+      content="After login, Aadhaar appears in DigiLocker automatically. The real first win is fetching a second document, like a driving licence or a marksheet. That's where many new users get stuck."
+    />
+    <meta property="og:title" content="DigiLocker: getting new users to their second document" />
+    <meta
+      property="og:description"
+      content="After login, Aadhaar appears in DigiLocker automatically. The real first win is fetching a second document, like a driving licence or a marksheet. That's where many new users get stuck."
+    />
+    <meta property="og:image" content="/assets/img/case-studies/digilocker/after/04-home.webp" />
+    <meta property="og:type" content="article" />
+    <meta name="theme-color" content="#0F1012" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <script>
+      if (/(?:^|[?&])preview=1(?:&|$)/.test(location.search)) {
+        document.documentElement.classList.add("is-preview");
+      }
+    </script>
+  </head>
+  <body class="case-read">
+    <a class="skip" href="#content">Skip to content</a>
+
+    <header class="site-header is-sticky">
+      <nav class="nav wrap" aria-label="Primary">
+        <a class="wordmark" href="/">Ravneet</a>
+        <div class="nav-links">
+          <a href="/">Home</a>
+          <a href="/experience.html">Experience</a>
+          <a href="/#cases" aria-current="page">Case Studies</a>
+          <a href="/writing.html">Writing</a>
+          <a href="/about.html">About</a>
+          <a class="pill" href="/assets/resume.pdf" download>Resume ↓</a>
+        </div>
+      </nav>
+      <div class="read-progress" id="read-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Reading progress">
+        <span id="read-progress-fill"></span>
+      </div>
+    </header>
+
+    <div class="read-shell wrap">
+      <nav class="read-toc" aria-label="On this page">
+        <p class="mono">On this page</p>
+        <ol>
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#glance">At a glance</a></li>
+          <li><a href="#section-1">1. Context</a></li>
+          <li><a href="#section-2">2. Defining activation</a></li>
+          <li><a href="#section-3">3. How I researched</a></li>
+          <li><a href="#section-4">4. The journey today</a></li>
+          <li><a href="#section-5">5. What gets in the way</a></li>
+          <li><a href="#section-6">6. Prioritising</a></li>
+          <li><a href="#section-7">7. Options</a></li>
+          <li><a href="#section-8">8. The redesign</a></li>
+          <li><a href="#section-9">9. Measuring success</a></li>
+          <li><a href="#section-10">10. Rollout</a></li>
+          <li><a href="#section-11">11. Risks</a></li>
+          <li><a href="#section-12">12. What I learned</a></li>
+        </ol>
+      </nav>
+
+      <main id="content" class="read-main">
+        <header class="read-hero">
+          <p class="mono tag-pill">Activation</p>
+          <h1>DigiLocker: getting new users to their second document</h1>
+          <p class="read-meta">Independent case study · December 2026 · 8 min read</p>
+        </header>
+
+        <section class="tldr-box" id="tldr">
+          <h2>TL;DR</h2>
+          <ul>
+            <li><strong>Problem:</strong> After login, Aadhaar appears in DigiLocker automatically. The real first win is fetching a <em>second</em> document, like a driving licence or a marksheet. That's where many new users get stuck.</li>
+            <li><strong>What I found:</strong> 5 screens before login, a home screen with 21 categories, hidden accessibility, and fetch failures shown as a generic pop-up. 8 of 11 recent 1–2★ Play Store reviews were about documents that would not fetch.</li>
+            <li><strong>What I'd change:</strong> Language and accessibility first, one trust screen, a login that explains itself, and a home screen built around "your next document", with live service status shown <em>before</em> the user taps.</li>
+            <li><strong>How I'd measure it:</strong> % of new users who fetch at least 1 document beyond Aadhaar within 24 hours.</li>
+          </ul>
+        </section>
+
+        <section class="glance-card" id="glance">
+          <h2>At a glance</h2>
+          <dl class="glance-grid">
+            <div>
+              <dt>Product</dt>
+              <dd>DigiLocker Android app</dd>
+            </div>
+            <div>
+              <dt>Problem area</dt>
+              <dd>Onboarding → activation</dd>
+            </div>
+            <div>
+              <dt>My role</dt>
+              <dd>Independent case study: research, analysis, redesign concept</dd>
+            </div>
+            <div>
+              <dt>Method</dt>
+              <dd>New-user walkthrough (25 screens), 11 Play Store reviews, user interviews (in progress)</dd>
+            </div>
+            <div>
+              <dt>Note</dt>
+              <dd>All screens shown use dummy data</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="read-section" id="section-1">
+          <h2>1. Context</h2>
+          <p>DigiLocker keeps official documents on your phone: Aadhaar, PAN, driving licence, vehicle RC, marksheets and more. The app says its issued documents are at par with the originals under India's IT Act, 2000.</p>
+          <p>Many people don't install it by choice. One reviewer wrote that the exam agency had made the app mandatory. These users arrive with <strong>one urgent job</strong>: get a specific document, now.</p>
+        </section>
+
+        <section class="read-section" id="section-2">
+          <h2>2. Defining activation</h2>
+          <p>Most teams would define activation as "user fetches their first document". In DigiLocker that doesn't work. <strong>Aadhaar appears automatically after login</strong>, so the "first document" needs no effort from the user.</p>
+          <blockquote>
+            <p><strong>Activation = a new user fetches at least 1 document beyond Aadhaar within 24 hours.</strong></p>
+          </blockquote>
+          <p>This is the first moment the user gets value they actively asked for.</p>
+        </section>
+
+        <section class="read-section" id="section-3">
+          <h2>3. How I researched</h2>
+          <ol>
+            <li><strong>Walkthrough:</strong> I installed the app as a new user in December 2026 and captured all 25 screens, from language selection to the issued-documents page.</li>
+            <li><strong>Reviews:</strong> I read 11 recent 1–2★ Google Play reviews ("Most relevant"). This sample shows pain points, not overall sentiment. The app is rated 4.2★.</li>
+            <li>
+              <strong>Interviews:</strong> 6–8 short user conversations.
+              <span data-draft>add findings after the interviews</span>
+            </li>
+          </ol>
+        </section>
+
+        <section class="read-section" id="section-4">
+          <h2>4. The journey today</h2>
+          <div class="journey">
+            <button class="journey-nav" type="button" data-dir="-1" aria-label="Show earlier screens">←</button>
+            <div class="journey-track" id="journey-track" tabindex="0">
+              <figure>
+                <div class="phone-frame phone-frame--strip">
+                  <img src="/assets/img/case-studies/digilocker/before/01-language.webp" width="900" height="2010" alt="Language selection grid" loading="lazy" />
+                </div>
+                <figcaption>01 · Language</figcaption>
+              </figure>
+              <figure>
+                <div class="phone-frame phone-frame--strip">
+                  <img src="/assets/img/case-studies/digilocker/before/02-slide-secure.webp" width="900" height="2010" alt="Onboarding slide Secure" loading="lazy" />
+                </div>
+                <figcaption>02 · Secure</figcaption>
+              </figure>
+              <figure>
+                <div class="phone-frame phone-frame--strip">
+                  <img src="/assets/img/case-studies/digilocker/before/03-slide-easy-access.webp" width="900" height="2010" alt="Onboarding slide Easy access" loading="lazy" />
+                </div>
+                <figcaption>03 · Easy access</figcaption>
+              </figure>
+              <figure>
+                <div class="phone-frame phone-frame--strip">
+                  <img src="/assets/img/case-studies/digilocker/before/04-slide-anytime.webp" width="900" height="2010" alt="Onboarding slide Anytime" loading="lazy" />
+                </div>
+                <figcaption>04 · Anytime</figcaption>
+              </figure>
+              <figure>
+                <div class="phone-frame phone-frame--strip">
+                  <img src="/assets/img/case-studies/digilocker/before/05-guest-home.webp" width="900" height="2010" alt="Guest home screen" loading="lazy" />
+                </div>
+                <figcaption>05 · Guest home</figcaption>
+              </figure>
+              <figure>
+                <div class="phone-frame phone-frame--strip">
+                  <img src="/assets/img/case-studies/digilocker/before/06-guest-home-full.webp" width="436" height="1600" alt="Guest home with 21 categories" loading="lazy" />
+                </div>
+                <figcaption>06 · Guest home, full</figcaption>
+              </figure>
+              <figure>
+                <div class="phone-frame phone-frame--strip">
+                  <img src="/assets/img/case-studies/digilocker/before/07-statistics.webp" width="900" height="2010" alt="National statistics dashboard" loading="lazy" />
+                </div>
+                <figcaption>07 · Statistics</figcaption>
+              </figure>
+              <figure>
+                <div class="phone-frame phone-frame--strip">
+                  <img src="/assets/img/case-studies/digilocker/before/08-help-bot.webp" width="900" height="2010" alt="Help bot screen" loading="lazy" />
+                </div>
+                <figcaption>08 · Help bot</figcaption>
+              </figure>
+              <figure>
+                <div class="phone-frame phone-frame--strip">
+                  <img src="/assets/img/case-studies/digilocker/before/09-accessibility.webp" width="900" height="2010" alt="Accessibility options panel" loading="lazy" />
+                </div>
+                <figcaption>09 · Accessibility</figcaption>
+              </figure>
+              <figure>
+                <div class="phone-frame phone-frame--strip">
+                  <img src="/assets/img/case-studies/digilocker/before/10-search-education.webp" width="900" height="2010" alt="Education search listing universities from every state" loading="lazy" />
+                </div>
+                <figcaption>10 · Search · Education</figcaption>
+              </figure>
+              <figure>
+                <div class="phone-frame phone-frame--strip">
+                  <img src="/assets/img/case-studies/digilocker/before/11-login-aadhaar.webp" width="780" height="1688" alt="Login screen asking for Aadhaar" loading="lazy" />
+                </div>
+                <figcaption>11 · Login · Aadhaar</figcaption>
+              </figure>
+              <figure>
+                <div class="phone-frame phone-frame--strip">
+                  <img src="/assets/img/case-studies/digilocker/before/12-login-sim.webp" width="780" height="1688" alt="Login screen asking for SIM" loading="lazy" />
+                </div>
+                <figcaption>12 · Login · SIM</figcaption>
+              </figure>
+              <figure>
+                <div class="phone-frame phone-frame--strip">
+                  <img src="/assets/img/case-studies/digilocker/before/13-home-logged-in.webp" width="900" height="2010" alt="Logged-in home with utility grid" loading="lazy" />
+                </div>
+                <figcaption>13 · Home, logged in</figcaption>
+              </figure>
+            </div>
+            <button class="journey-nav" type="button" data-dir="1" aria-label="Show later screens">→</button>
+          </div>
+          <p>A new user sees <strong>5 screens before login</strong>: a language grid, three onboarding slides, and a guest home screen. After login, the home screen mixes their documents with tools like Authenticator, Drive and Verifiable Credentials.</p>
+        </section>
+
+        <section class="read-section" id="section-5">
+          <h2>5. What gets in the way</h2>
+          <div class="table-wrap">
+            <table class="read-table">
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Blocker</th>
+                  <th scope="col">Evidence</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="#">1</td>
+                  <td data-label="Blocker"><strong>Fetch failures are shown after the tap, as a generic pop-up</strong> ("service currently unavailable")</td>
+                  <td data-label="Evidence">8 of 11 reviews. Driving licence and RC come up most</td>
+                </tr>
+                <tr>
+                  <td data-label="#">2</td>
+                  <td data-label="Blocker"><strong>Login asks for Aadhaar or SIM without saying why</strong>, and recovery is buried</td>
+                  <td data-label="Evidence">3 of 11 reviews are login failures, one lasting years</td>
+                </tr>
+                <tr>
+                  <td data-label="#">3</td>
+                  <td data-label="Blocker"><strong>Errors don't explain anything</strong>: "Information does not match", "invalid transaction", "ISR111"</td>
+                  <td data-label="Evidence">3 of 11 reviews</td>
+                </tr>
+                <tr>
+                  <td data-label="#">4</td>
+                  <td data-label="Blocker"><strong>Guest home has 21 categories</strong> before the user has even logged in</td>
+                  <td data-label="Evidence">Walkthrough, screens 5–6</td>
+                </tr>
+                <tr>
+                  <td data-label="#">5</td>
+                  <td data-label="Blocker"><strong>Trust is a statistics dashboard</strong>: charts about DigiLocker, not answers for the user</td>
+                  <td data-label="Evidence">Walkthrough, screen 7</td>
+                </tr>
+                <tr>
+                  <td data-label="#">6</td>
+                  <td data-label="Blocker"><strong>Accessibility is hidden</strong> inside web pages</td>
+                  <td data-label="Evidence">Walkthrough, screen 9</td>
+                </tr>
+                <tr>
+                  <td data-label="#">7</td>
+                  <td data-label="Blocker"><strong>The logged-in home buries the core job</strong> under tools that may not apply</td>
+                  <td data-label="Evidence">Walkthrough, screens 13–18</td>
+                </tr>
+                <tr>
+                  <td data-label="#">8</td>
+                  <td data-label="Blocker"><strong>Search is noisy</strong>: Education lists universities from every state</td>
+                  <td data-label="Evidence">Walkthrough, screen 10</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Key insight:</strong> the documents people want <em>second</em> (driving licence, RC) are the ones that fail most. Activation breaks exactly where it should happen.</p>
+        </section>
+
+        <section class="read-section" id="section-6">
+          <h2>6. Prioritising</h2>
+          <p>I scored each blocker on reach (how many new users hit it), pain (how badly it blocks the goal) and effort (how hard it is for the app team).</p>
+          <div class="table-wrap">
+            <table class="read-table">
+              <thead>
+                <tr>
+                  <th scope="col">Blocker</th>
+                  <th scope="col">Reach</th>
+                  <th scope="col">Pain</th>
+                  <th scope="col">Effort</th>
+                  <th scope="col">Priority</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Blocker">Fetch failures shown after the tap</td>
+                  <td data-label="Reach"><span class="prio-pill prio-high">High</span></td>
+                  <td data-label="Pain"><span class="prio-pill prio-high">High</span></td>
+                  <td data-label="Effort"><span class="prio-pill prio-medium">Medium</span></td>
+                  <td data-label="Priority"><strong>1</strong></td>
+                </tr>
+                <tr>
+                  <td data-label="Blocker">Login without context or recovery</td>
+                  <td data-label="Reach"><span class="prio-pill prio-high">High</span></td>
+                  <td data-label="Pain"><span class="prio-pill prio-high">High</span></td>
+                  <td data-label="Effort"><span class="prio-pill prio-low">Low</span></td>
+                  <td data-label="Priority"><strong>2</strong></td>
+                </tr>
+                <tr>
+                  <td data-label="Blocker">Unclear errors</td>
+                  <td data-label="Reach"><span class="prio-pill prio-medium">Medium</span></td>
+                  <td data-label="Pain"><span class="prio-pill prio-high">High</span></td>
+                  <td data-label="Effort"><span class="prio-pill prio-low">Low</span></td>
+                  <td data-label="Priority"><strong>3</strong></td>
+                </tr>
+                <tr>
+                  <td data-label="Blocker">Overloaded guest home + stats as trust</td>
+                  <td data-label="Reach"><span class="prio-pill prio-high">High</span></td>
+                  <td data-label="Pain"><span class="prio-pill prio-medium">Medium</span></td>
+                  <td data-label="Effort"><span class="prio-pill prio-low">Low</span></td>
+                  <td data-label="Priority"><strong>4</strong></td>
+                </tr>
+                <tr>
+                  <td data-label="Blocker">Hidden accessibility</td>
+                  <td data-label="Reach"><span class="prio-pill prio-medium">Medium</span></td>
+                  <td data-label="Pain"><span class="prio-pill prio-high">High for some users</span></td>
+                  <td data-label="Effort"><span class="prio-pill prio-low">Low</span></td>
+                  <td data-label="Priority"><strong>5</strong></td>
+                </tr>
+                <tr>
+                  <td data-label="Blocker">Cluttered logged-in home, noisy search</td>
+                  <td data-label="Reach"><span class="prio-pill prio-medium">Medium</span></td>
+                  <td data-label="Pain"><span class="prio-pill prio-medium">Medium</span></td>
+                  <td data-label="Effort"><span class="prio-pill prio-medium">Medium</span></td>
+                  <td data-label="Priority"><strong>6</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><em>These scores are my judgement from the walkthrough and reviews. Interviews will test them.</em></p>
+        </section>
+
+        <section class="read-section" id="section-7">
+          <h2>7. Options for the biggest blocker</h2>
+          <p>The app team can't fix the transport department's servers. But it can stop surprising users.</p>
+          <div class="table-wrap">
+            <table class="read-table">
+              <thead>
+                <tr>
+                  <th scope="col">Option</th>
+                  <th scope="col">What it is</th>
+                  <th scope="col">Verdict</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Option">A</td>
+                  <td data-label="What it is">Keep the generic pop-up</td>
+                  <td data-label="Verdict">❌ Users blame themselves or the app</td>
+                </tr>
+                <tr>
+                  <td data-label="Option">B</td>
+                  <td data-label="What it is">Better error text only</td>
+                  <td data-label="Verdict">⚠️ Helps, but users still tap, wait and fail</td>
+                </tr>
+                <tr class="is-chosen">
+                  <td data-label="Option"><strong>C</strong> <span class="chosen-pill">Chosen</span></td>
+                  <td data-label="What it is"><strong>Show service status before the tap + plain-language error + "Notify me when it's back"</strong></td>
+                  <td data-label="Verdict">✅ <strong>Chosen</strong>: no wasted tap, honest, and brings the user back</td>
+                </tr>
+                <tr>
+                  <td data-label="Option">D</td>
+                  <td data-label="What it is">Fix issuer reliability</td>
+                  <td data-label="Verdict">Out of the app team's control. Partner work, tracked separately</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Why C:</strong> it turns a dead end into a return visit. "Notify me" also gives a clean signal for measuring activation later.</p>
+        </section>
+
+        <section class="read-section" id="section-8">
+          <h2>8. The redesign</h2>
+
+          <article class="ba-item">
+            <h3>1. Welcome</h3>
+            <p>3 language suggestions from the phone's settings, plus "More languages". Accessibility (bigger text, read aloud, high contrast) sits on the same screen.</p>
+            <div class="ba-pair">
+              <div class="ba-side">
+                <p class="mono">Before</p>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/digilocker/before/01-language.webp" data-alt="Language selection grid">
+                  <span class="phone-frame phone-frame--pair">
+                    <img src="/assets/img/case-studies/digilocker/before/01-language.webp" width="900" height="2010" alt="Language selection grid" loading="lazy" />
+                  </span>
+                </button>
+              </div>
+              <div class="ba-side">
+                <p class="mono">After</p>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/digilocker/after/01-welcome.webp" data-alt="Redesigned welcome screen">
+                  <span class="phone-frame phone-frame--pair">
+                    <img src="/assets/img/case-studies/digilocker/after/01-welcome.webp" width="780" height="1688" alt="Redesigned welcome screen" loading="lazy" />
+                  </span>
+                </button>
+              </div>
+            </div>
+            <p class="ba-caption">Before: 01 · After: 01</p>
+          </article>
+
+          <article class="ba-item">
+            <h3>2. Why DigiLocker</h3>
+            <p>one trust screen replaces 3 slides and the statistics page. It covers legal validity, documents straight from the issuers, and "you stay in control".</p>
+            <div class="ba-pair">
+              <div class="ba-side">
+                <p class="mono">Before</p>
+                <div class="ba-stack">
+                  <button type="button" class="ba-open" data-full="/assets/img/case-studies/digilocker/before/02-slide-secure.webp" data-alt="Onboarding slide Secure">
+                    <span class="phone-frame phone-frame--pair">
+                      <img src="/assets/img/case-studies/digilocker/before/02-slide-secure.webp" width="900" height="2010" alt="Onboarding slide Secure" loading="lazy" />
+                    </span>
+                  </button>
+                  <button type="button" class="ba-open" data-full="/assets/img/case-studies/digilocker/before/07-statistics.webp" data-alt="National statistics dashboard">
+                    <span class="phone-frame phone-frame--pair">
+                      <img src="/assets/img/case-studies/digilocker/before/07-statistics.webp" width="900" height="2010" alt="National statistics dashboard" loading="lazy" />
+                    </span>
+                  </button>
+                </div>
+              </div>
+              <div class="ba-side">
+                <p class="mono">After</p>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/digilocker/after/02-why-digilocker.webp" data-alt="Why DigiLocker screen">
+                  <span class="phone-frame phone-frame--pair">
+                    <img src="/assets/img/case-studies/digilocker/after/02-why-digilocker.webp" width="780" height="1688" alt="Why DigiLocker screen" loading="lazy" />
+                  </span>
+                </button>
+              </div>
+            </div>
+            <p class="ba-caption">Before: 02, 07 · After: 02</p>
+          </article>
+
+          <article class="ba-item">
+            <h3>3. Login</h3>
+            <p>one line explains why the SIM is needed, and "Locked out? Recover" is visible. Language comes <em>before</em> login, because a Hindi-only user can't follow an English Aadhaar or OTP screen.</p>
+            <div class="ba-pair">
+              <div class="ba-side">
+                <p class="mono">Before</p>
+                <div class="ba-stack">
+                  <button type="button" class="ba-open" data-full="/assets/img/case-studies/digilocker/before/11-login-aadhaar.webp" data-alt="Login screen asking for Aadhaar">
+                    <span class="phone-frame phone-frame--pair">
+                      <img src="/assets/img/case-studies/digilocker/before/11-login-aadhaar.webp" width="780" height="1688" alt="Login screen asking for Aadhaar" loading="lazy" />
+                    </span>
+                  </button>
+                  <button type="button" class="ba-open" data-full="/assets/img/case-studies/digilocker/before/12-login-sim.webp" data-alt="Login screen asking for SIM">
+                    <span class="phone-frame phone-frame--pair">
+                      <img src="/assets/img/case-studies/digilocker/before/12-login-sim.webp" width="780" height="1688" alt="Login screen asking for SIM" loading="lazy" />
+                    </span>
+                  </button>
+                </div>
+              </div>
+              <div class="ba-side">
+                <p class="mono">After</p>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/digilocker/after/03-login.webp" data-alt="Redesigned login">
+                  <span class="phone-frame phone-frame--pair">
+                    <img src="/assets/img/case-studies/digilocker/after/03-login.webp" width="780" height="1688" alt="Redesigned login" loading="lazy" />
+                  </span>
+                </button>
+              </div>
+            </div>
+            <p class="ba-caption">Before: 11, 12 · After: 03</p>
+          </article>
+
+          <article class="ba-item">
+            <h3>4. Personalised home</h3>
+            <p>"Your documents", then "Get your next document", picked by age and state, each with live status. "Who opened your documents" sits on home to build trust.</p>
+            <div class="ba-pair">
+              <div class="ba-side">
+                <p class="mono">Before</p>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/digilocker/before/13-home-logged-in.webp" data-alt="Logged-in home with utility grid">
+                  <span class="phone-frame phone-frame--pair">
+                    <img src="/assets/img/case-studies/digilocker/before/13-home-logged-in.webp" width="900" height="2010" alt="Logged-in home with utility grid" loading="lazy" />
+                  </span>
+                </button>
+              </div>
+              <div class="ba-side">
+                <p class="mono">After</p>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/digilocker/after/04-home.webp" data-alt="Personalised home">
+                  <span class="phone-frame phone-frame--pair">
+                    <img src="/assets/img/case-studies/digilocker/after/04-home.webp" width="780" height="2360" alt="Personalised home" loading="lazy" />
+                  </span>
+                </button>
+              </div>
+            </div>
+            <p class="ba-caption">Before: 13 · After: 04</p>
+          </article>
+
+          <article class="ba-item">
+            <h3>5. Service-down sheet</h3>
+            <p>"This is not a problem with your details", when it went down, "Notify me when it's back". Error codes move under "Details for support".</p>
+            <div class="ba-pair">
+              <div class="ba-side">
+                <p class="mono">Before</p>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/digilocker/before/25-issued-error.webp" data-alt="Generic service currently unavailable pop-up">
+                  <span class="phone-frame phone-frame--pair">
+                    <img src="/assets/img/case-studies/digilocker/before/25-issued-error.webp" width="900" height="2010" alt="Generic service currently unavailable pop-up" loading="lazy" />
+                  </span>
+                </button>
+              </div>
+              <div class="ba-side">
+                <p class="mono">After</p>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/digilocker/after/05-service-down.webp" data-alt="Service-down sheet">
+                  <span class="phone-frame phone-frame--pair">
+                    <img src="/assets/img/case-studies/digilocker/after/05-service-down.webp" width="780" height="1688" alt="Service-down sheet" loading="lazy" />
+                  </span>
+                </button>
+              </div>
+            </div>
+            <p class="ba-caption">Before: 25 · After: 05</p>
+          </article>
+
+          <article class="ba-item">
+            <h3>6. More services</h3>
+            <p>Home today mixes the core job with extra tools. Before login, the guest home shows <strong>21 categories</strong>. After login, Authenticator, Drive, Verifiable Credentials, Government employee and Nomination still sit on home, even when they don't apply.</p>
+            <p>The redesign takes those six screens off home and puts them in <strong>one More services screen</strong>:</p>
+            <ul>
+              <li><strong>Guest home (06):</strong> the 21-category grid becomes a list filtered to the user's state, so Education is not every university in the country.</li>
+              <li><strong>Authenticator, Drive, Verifiable Credentials, Government employee, Nomination (14–18):</strong> grouped as tools, not mixed in with "your next document".</li>
+              <li><strong>What doesn't apply</strong> is hidden behind "Show all", so it stays available without competing with the activation job.</li>
+            </ul>
+            <div class="ba-pair">
+              <div class="ba-side">
+                <p class="mono">Before · 6 screens</p>
+                <div class="ba-stack ba-stack--many">
+                  <figure class="ba-figure">
+                    <button type="button" class="ba-open" data-full="/assets/img/case-studies/digilocker/before/06-guest-home-full.webp" data-alt="Guest home with 21 categories">
+                      <span class="phone-frame phone-frame--pair">
+                        <img src="/assets/img/case-studies/digilocker/before/06-guest-home-full.webp" width="436" height="1600" alt="Guest home with 21 categories" loading="lazy" />
+                      </span>
+                    </button>
+                    <figcaption>06 · Guest home</figcaption>
+                  </figure>
+                  <figure class="ba-figure">
+                    <button type="button" class="ba-open" data-full="/assets/img/case-studies/digilocker/before/14-authenticator.webp" data-alt="Authenticator screen">
+                      <span class="phone-frame phone-frame--pair">
+                        <img src="/assets/img/case-studies/digilocker/before/14-authenticator.webp" width="900" height="2010" alt="Authenticator screen" loading="lazy" />
+                      </span>
+                    </button>
+                    <figcaption>14 · Authenticator</figcaption>
+                  </figure>
+                  <figure class="ba-figure">
+                    <button type="button" class="ba-open" data-full="/assets/img/case-studies/digilocker/before/15-drive.webp" data-alt="Drive screen">
+                      <span class="phone-frame phone-frame--pair">
+                        <img src="/assets/img/case-studies/digilocker/before/15-drive.webp" width="900" height="2010" alt="Drive screen" loading="lazy" />
+                      </span>
+                    </button>
+                    <figcaption>15 · Drive</figcaption>
+                  </figure>
+                  <figure class="ba-figure">
+                    <button type="button" class="ba-open" data-full="/assets/img/case-studies/digilocker/before/16-verifiable-credential.webp" data-alt="Verifiable credential screen">
+                      <span class="phone-frame phone-frame--pair">
+                        <img src="/assets/img/case-studies/digilocker/before/16-verifiable-credential.webp" width="900" height="2010" alt="Verifiable credential screen" loading="lazy" />
+                      </span>
+                    </button>
+                    <figcaption>16 · Verifiable credential</figcaption>
+                  </figure>
+                  <figure class="ba-figure">
+                    <button type="button" class="ba-open" data-full="/assets/img/case-studies/digilocker/before/17-government-employee.webp" data-alt="Government employee screen">
+                      <span class="phone-frame phone-frame--pair">
+                        <img src="/assets/img/case-studies/digilocker/before/17-government-employee.webp" width="900" height="2010" alt="Government employee screen" loading="lazy" />
+                      </span>
+                    </button>
+                    <figcaption>17 · Government employee</figcaption>
+                  </figure>
+                  <figure class="ba-figure">
+                    <button type="button" class="ba-open" data-full="/assets/img/case-studies/digilocker/before/18-nomination.webp" data-alt="Nomination screen">
+                      <span class="phone-frame phone-frame--pair">
+                        <img src="/assets/img/case-studies/digilocker/before/18-nomination.webp" width="900" height="2010" alt="Nomination screen" loading="lazy" />
+                      </span>
+                    </button>
+                    <figcaption>18 · Nomination</figcaption>
+                  </figure>
+                </div>
+              </div>
+              <div class="ba-side">
+                <p class="mono">After · 1 screen</p>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/digilocker/after/06-more-services.webp" data-alt="More services screen">
+                  <span class="phone-frame phone-frame--pair">
+                    <img src="/assets/img/case-studies/digilocker/after/06-more-services.webp" width="780" height="1688" alt="More services screen" loading="lazy" />
+                  </span>
+                </button>
+              </div>
+            </div>
+            <p class="ba-caption">Before: 06, 14–18 · After: 06</p>
+          </article>
+        </section>
+
+        <section class="read-section" id="section-9">
+          <h2>9. Measuring success</h2>
+          <div class="metric-grid">
+            <article class="metric-card">
+              <p class="mono">Primary</p>
+              <p>% of new users who fetch ≥1 document beyond Aadhaar within 24 hours</p>
+            </article>
+            <article class="metric-card">
+              <p class="mono">Supporting</p>
+              <p>Time from install to login · Login success rate · "Notify me" opt-in → return-and-fetch rate</p>
+            </article>
+            <article class="metric-card">
+              <p class="mono">Guardrails</p>
+              <p>Login-step drop-off · Support tickets per 1,000 new users · Consent opt-outs</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="read-section" id="section-10">
+          <h2>10. Rollout</h2>
+          <ul>
+            <li>A/B test with 10% of new Android users for 2 weeks, starting with English and Hindi.</li>
+            <li>Ship the service-status badge and the "Notify me" sheet first. They address the biggest blocker with the least design change.</li>
+            <li data-draft>Success target: set after interviews</li>
+          </ul>
+        </section>
+
+        <section class="read-section" id="section-11">
+          <h2>11. Risks</h2>
+          <ul>
+            <li><strong>Privacy:</strong> personalising by age and state uses Aadhaar data. It needs clear consent and an easy opt-out.</li>
+            <li><strong>Wrong status:</strong> a false "Service down" badge would hurt trust. Status must come from real recent failure rates.</li>
+            <li><strong>Notification fatigue:</strong> one "it's back" message per request. No marketing.</li>
+            <li><strong>Hidden services:</strong> hiding things can hurt discovery, so "Show all" always stays available.</li>
+          </ul>
+        </section>
+
+        <section class="read-section" id="section-12">
+          <h2>12. What I learned</h2>
+          <ul>
+            <li>Define activation from the user's effort, not the system's. Here, the "first document" was free.</li>
+            <li>Sometimes the biggest blocker sits outside your team. A PM can still own how that failure <em>feels</em>.</li>
+            <li>Trust comes from control and clarity, not from big numbers.</li>
+          </ul>
+        </section>
+
+        <p class="read-disclaimer">Independent concept work. Not affiliated with DigiLocker, the National e-Governance Division or MeitY. All screens use dummy data.</p>
+
+        <nav class="read-end" aria-label="More case studies">
+          <p class="read-next">Next case study <span>Coming soon</span></p>
+          <a href="/#cases">Back to all case studies</a>
+        </nav>
+      </main>
+    </div>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">Close</button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous image">←</button>
+      <img id="lightbox-image" alt="" />
+      <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next image">→</button>
+    </dialog>
+
+    <script src="/assets/js/main.js"></script>
+    <script src="/assets/js/case-study.js"></script>
+  </body>
+</html>

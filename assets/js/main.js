@@ -29,9 +29,13 @@
           var cover = item.cover
             ? '<img src="' + escapeHtml(item.cover) + '" alt="' + escapeHtml(item.product || "") + '" />'
             : "<span>Cover image</span>";
-          var cta = item.cta || (live ? "Play · " + (item.minutes || 5) + " min →" : "Coming soon");
+          var badge = item.badge
+            ? '<span class="case-badge">' + escapeHtml(item.badge) + "</span>"
+            : "";
+          var cta = item.cta || (live ? "Read the case study →" : "Coming soon");
+          var href = item.href || "";
           var body =
-            '<div class="case-cover">' + cover + "</div>" +
+            '<div class="case-cover">' + cover + badge + "</div>" +
             '<div class="case-body">' +
               '<div class="case-meta">' +
                 '<span class="mono case-tag">' + escapeHtml(item.problem || "") + "</span>" +
@@ -41,8 +45,8 @@
               '<p class="case-goal">' + escapeHtml(item.goal || "") + "</p>" +
               '<p class="case-cta">' + escapeHtml(cta) + "</p>" +
             "</div>";
-          if (live && item.id) {
-            return '<a class="case" href="/case-studies/play.html?id=' + encodeURIComponent(item.id) + '">' + body + "</a>";
+          if (live && href) {
+            return '<a class="case" href="' + escapeHtml(href) + '">' + body + "</a>";
           }
           return '<article class="case is-soon">' + body + "</article>";
         }).join("");

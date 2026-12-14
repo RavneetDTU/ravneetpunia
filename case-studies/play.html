@@ -19,7 +19,10 @@
     <a class="skip" href="#stage">Skip to the story</a>
     <div class="player-app">
       <header class="player-top">
-        <a class="player-back" href="/#cases">← All case studies</a>
+        <div class="player-links">
+          <a class="player-back" href="/#cases">← All case studies</a>
+          <a class="player-read" id="read-instead" hidden href="/case-studies/digilocker.html">📖 Read instead</a>
+        </div>
         <div class="player-progress">
           <div class="player-progress-meta">
             <span class="mono" id="tag">Case study</span>
@@ -41,12 +44,13 @@
           <p class="mono stage-label" id="stage-label">1 · Hook</p>
           <div class="bubble" id="bubble" aria-live="polite">Case studies are long reads. This one takes 5 minutes. Ready?</div>
           <div class="narrator">
-            <div class="avatar" id="avatar">Avatar</div>
+            <div class="avatar is-fallback" id="avatar">R</div>
             <div>
               <strong>Ravneet</strong>
               <span>Your narrator · pose changes per frame</span>
             </div>
           </div>
+          <p class="player-disclaimer" id="disclaimer" hidden>Independent concept work. Not affiliated with DigiLocker, the National e-Governance Division or MeitY. All screens use dummy data.</p>
         </div>
       </div>
 
@@ -59,6 +63,6 @@
       </div>
     </div>
     <script src="/assets/js/main.js"></script>
-    <script src="/assets/js/player.js"></script>
+    <script src="/assets/js/player.js?v=2"></script>
   </body>
 </html>

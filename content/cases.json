@@ -6,9 +6,10 @@
       "product": "DigiLocker",
       "goal": "More new users fetch their first document within 24 hours.",
       "cover": "/assets/img/digilocker.jpeg",
-      "status": "soon",
-      "statusLabel": "In research",
-      "cta": "Coming soon"
+      "status": "live",
+      "statusLabel": "Live",
+      "href": "/case-studies/digilocker.html",
+      "cta": "Read the case study →"
     },
     {
       "id": "bookmyshow",
