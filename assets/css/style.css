@@ -410,11 +410,12 @@ a.btn-outline:hover {
 .photo-slot {
   flex: 1 1 280px;
   max-width: 340px;
+  width: 100%;
   aspect-ratio: 4 / 5;
   border-radius: var(--radius-slot);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
+  object-fit: cover;
+  object-position: center 22%;
   font-size: 14px;
 }
 
@@ -655,18 +656,63 @@ a.case:hover { border-color: var(--muted); }
 
 .case-cover {
   height: 150px;
+  background: #fff;
   border: 0;
   border-bottom: 1px solid var(--line-card);
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   font-size: 13px;
 }
 
 .case-cover img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  padding: 18px 28px;
+}
+
+.case-cover img[src*="bookmyshow"] {
+  padding: 0 10px;
+}
+
+.case-cover img[src*="uc_logo"] {
+  padding: 0;
+  transform: scale(1.72);
+}
+
+/* Fit each file to its artwork, then keep the same inset on every card. */
+@supports (object-view-box: inset(0%)) {
+  .case-cover img {
+    padding: 16px;
+    transform: none;
+    object-view-box: none;
+  }
+
+  .case-cover img[src*="digilocker"] {
+    padding: 16px;
+    transform: none;
+    object-view-box: inset(15% 18.1% 13.6% 18.1%);
+  }
+
+  .case-cover img[src*="bookmyshow"] {
+    padding: 16px;
+    transform: none;
+    object-view-box: inset(5.3% 3% 3.2% 3.3%);
+  }
+
+  .case-cover img[src*="uc_logo"] {
+    padding: 16px;
+    transform: none;
+    object-view-box: inset(36.5% 2.7% 36.5% 2.7%);
+  }
+
+  .case-cover img[src*="cult_fit"] {
+    padding: 16px;
+    transform: none;
+    object-view-box: inset(3.3% 9% 3.3% 9%);
+  }
 }
 
 .case-body {

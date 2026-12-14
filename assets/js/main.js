@@ -27,7 +27,7 @@
         grid.innerHTML = cases.map(function (item) {
           var live = item.status === "live";
           var cover = item.cover
-            ? '<img src="' + escapeHtml(item.cover) + '" alt="" />'
+            ? '<img src="' + escapeHtml(item.cover) + '" alt="' + escapeHtml(item.product || "") + '" />'
             : "<span>Cover image</span>";
           var cta = item.cta || (live ? "Play · " + (item.minutes || 5) + " min →" : "Coming soon");
           var body =

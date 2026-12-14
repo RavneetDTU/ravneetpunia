@@ -5,6 +5,7 @@
       "problem": "Activation",
       "product": "DigiLocker",
       "goal": "More new users fetch their first document within 24 hours.",
+      "cover": "/assets/img/digilocker.jpeg",
       "status": "soon",
       "statusLabel": "In research",
       "cta": "Coming soon"
@@ -14,6 +15,7 @@
       "problem": "Funnel conversion",
       "product": "BookMyShow",
       "goal": "Fewer drop-offs between seat selection and payment.",
+      "cover": "/assets/img/bookmyshow.png",
       "status": "soon",
       "statusLabel": "In research",
       "cta": "Coming soon"
@@ -23,6 +25,7 @@
       "problem": "Referral",
       "product": "Urban Company",
       "goal": "A referral program people actually use for trusted services.",
+      "cover": "/assets/img/uc_logo.webp",
       "status": "soon",
       "statusLabel": "In research",
       "cta": "Coming soon"
@@ -32,6 +35,7 @@
       "problem": "Retention D7/D30",
       "product": "Cult.fit",
       "goal": "Keep new members past the first 2–4 weeks.",
+      "cover": "/assets/img/cult_fit_logo.png",
       "status": "soon",
       "statusLabel": "In research",
       "cta": "Coming soon"
