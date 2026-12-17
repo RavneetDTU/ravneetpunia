@@ -23,21 +23,11 @@
       "cta": "Read the case study →"
     },
     {
-      "id": "urban-company",
-      "problem": "Referral",
-      "product": "Urban Company",
-      "goal": "A referral program people actually use for trusted services.",
-      "cover": "/assets/img/uc_logo.webp",
-      "status": "soon",
-      "statusLabel": "In research",
-      "cta": "Coming soon"
-    },
-    {
       "id": "cultfit",
       "problem": "Retention D7/D30",
       "product": "Cult.fit",
       "goal": "Keep new members past the first 2–4 weeks.",
-      "cover": "/assets/img/case-studies/cultfit/after/05-rewards-ladder.webp",
+      "cover": "/assets/img/cult_fit_logo.png",
       "status": "live",
       "statusLabel": "Live",
       "href": "/case-studies/cultfit.html",
