@@ -92,6 +92,15 @@
     return Math.min(Math.max(story.outcomeFrame || 0, 0), Math.max(frames.length - 1, 0));
   }
 
+  var STAGE_TONES = {
+    Blocker: "is-blocker",
+    Finding: "is-blocker",
+    Redesign: "is-redesign",
+    Idea: "is-redesign",
+    Steelman: "is-steelman",
+    Decision: "is-steelman"
+  };
+
   function updateReadLink() {
     if (!readLink || !story || !story.readUrl) {
       if (readLink) readLink.hidden = true;
@@ -99,7 +108,9 @@
     }
     readLink.hidden = false;
     var href = story.readUrl;
-    if (frames[index] && frames[index].stage === "Redesign") href += "#section-8";
+    var stageName = frames[index] && frames[index].stage;
+    var anchors = story.readAnchors || { Redesign: "#section-8" };
+    if (stageName && anchors[stageName]) href += anchors[stageName];
     readLink.setAttribute("href", href);
   }
 
@@ -143,6 +154,19 @@
     visual.classList.toggle("is-phone", phone);
     visual.innerHTML = '<div class="' + wrapClass + '">' + label + inner + before + "</div>";
     showingBefore = false;
+    var mainImage = visual.querySelector(".visual-main");
+    if (mainImage) {
+      mainImage.addEventListener("error", function () {
+        var box = document.createElement("div");
+        box.className = "shot-missing";
+        box.setAttribute("role", "img");
+        box.setAttribute("aria-label", "Screenshot coming soon");
+        box.textContent = "Screenshot coming soon";
+        var frame = mainImage.closest(".phone-frame");
+        if (frame) frame.replaceWith(box);
+        else mainImage.replaceWith(box);
+      });
+    }
     bindBeforeThumb(url, alt || "", beforeSrc);
   }
 
@@ -290,11 +314,9 @@
   }
 
   function stageClass(name) {
-    stageLabel.classList.remove("is-blocker", "is-redesign", "stage-pill");
-    if (name === "Blocker" || name === "Redesign") {
-      stageLabel.classList.add("stage-pill");
-      stageLabel.classList.add(name === "Blocker" ? "is-blocker" : "is-redesign");
-    }
+    stageLabel.className = "mono stage-label";
+    var tone = STAGE_TONES[name];
+    if (tone) stageLabel.classList.add("stage-pill", tone);
   }
 
   function updateNextState() {
@@ -330,7 +352,10 @@
     prevBtn.disabled = index === 0;
     updateNextState();
     updateReadLink();
-    if (disclaimer) disclaimer.hidden = index !== frames.length - 1;
+    if (disclaimer) {
+      if (story && story.disclaimer) disclaimer.textContent = story.disclaimer;
+      disclaimer.hidden = index !== frames.length - 1;
+    }
     for (var ahead = 1; ahead <= 2; ahead += 1) {
       var upcoming = frames[index + ahead];
       if (upcoming && upcoming.visual && upcoming.visual.src) {

@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cult.fit: Show-up Rewards, paid for by brands — Ravneet</title>
+    <meta
+      name="description"
+      content="A gym membership only pays off if people keep showing up. The Cult app talks mostly to buyers, not to members who already paid."
+    />
+    <meta property="og:title" content="Cult.fit: Show-up Rewards, paid for by brands" />
+    <meta
+      property="og:description"
+      content="A gym membership only pays off if people keep showing up. The Cult app talks mostly to buyers, not to members who already paid."
+    />
+    <meta property="og:image" content="/assets/img/case-studies/cultfit/after/05-rewards-ladder.webp" />
+    <meta property="og:type" content="article" />
+    <meta name="theme-color" content="#0F1012" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/style.css?v=7" />
+    <script>
+      if (/(?:^|[?&])preview=1(?:&|$)/.test(location.search)) {
+        document.documentElement.classList.add("is-preview");
+      }
+    </script>
+  </head>
+  <body class="case-read" data-story="cultfit">
+    <a class="skip" href="#content">Skip to content</a>
+
+    <header class="site-header is-sticky">
+      <nav class="nav wrap" aria-label="Primary">
+        <a class="wordmark" href="/">Ravneet</a>
+        <div class="nav-links">
+          <a href="/">Home</a>
+          <a href="/experience.html">Experience</a>
+          <a href="/#cases" aria-current="page">Case Studies</a>
+          <a href="/writing.html">Writing</a>
+          <a href="/about.html">About</a>
+          <a class="pill" href="/assets/resume.pdf" download>Resume ↓</a>
+        </div>
+      </nav>
+      <div class="read-progress" id="read-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Reading progress">
+        <span id="read-progress-fill"></span>
+      </div>
+    </header>
+
+    <div class="read-shell wrap">
+      <nav class="read-toc" aria-label="On this page">
+        <p class="mono">On this page</p>
+        <ol>
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#glance">At a glance</a></li>
+          <li><a href="#section-1">1. Why retention</a></li>
+          <li><a href="#section-2">2. The app today</a></li>
+          <li><a href="#section-3">3. Steelman first</a></li>
+          <li><a href="#section-4">4. Show-up Rewards</a></li>
+          <li><a href="#section-5">5. Key decisions</a></li>
+          <li><a href="#section-6">6. The redesign</a></li>
+          <li><a href="#section-7">7. The business model</a></li>
+          <li><a href="#section-8">8. Measuring success</a></li>
+          <li><a href="#section-9">9. Rollout</a></li>
+          <li><a href="#section-10">10. Risks</a></li>
+          <li><a href="#section-11">11. What I learned</a></li>
+        </ol>
+      </nav>
+
+      <main id="content" class="read-main">
+        <header class="read-hero">
+          <p class="mono tag-pill">Retention</p>
+          <h1>Cult.fit: Show-up Rewards, paid for by brands</h1>
+          <p class="read-meta">Independent case study · December 2026 · 8 min read</p>
+        </header>
+
+        <section class="tldr-box" id="tldr">
+          <h2>TL;DR</h2>
+          <ul>
+            <li><strong>Problem:</strong> A gym membership only pays off if people keep showing up. The Cult app talks mostly to buyers, not to members who already paid.</li>
+            <li><strong>What I found:</strong> Cult already tracks a weekly workout goal (0/3). But it's hidden behind the profile photo, and nothing happens when you reach it. Every main tab opens with a sale banner.</li>
+            <li><strong>What I'd build:</strong> <strong>Show-up Rewards.</strong> Members unlock small rewards (protein samples, electrolytes, a Cult T-shirt) for working out, and collect them at the gym desk on their next visit. Nutrition brands pay for the samples, so it's a new revenue stream, not just a cost.</li>
+            <li><strong>How I'd measure it:</strong> % of new members who still work out in week 12.</li>
+          </ul>
+        </section>
+
+        <section class="glance-card" id="glance">
+          <h2>At a glance</h2>
+          <dl class="glance-grid">
+            <div>
+              <dt>Product</dt>
+              <dd>Cult.fit Android app (gym members)</dd>
+            </div>
+            <div>
+              <dt>Problem area</dt>
+              <dd>Retention: the first 90 days of a membership</dd>
+            </div>
+            <div>
+              <dt>My role</dt>
+              <dd>Independent case study: app walkthrough, analysis, product concept, business model, redesign</dd>
+            </div>
+            <div>
+              <dt>Method</dt>
+              <dd>Walkthrough of all 5 tabs, the gym list and the activity sheet. Steelman of each finding. Member chats (in progress)</dd>
+            </div>
+            <div>
+              <dt>Note</dt>
+              <dd>Redesign screens and dashboard numbers use dummy data</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="read-section" id="section-1">
+          <h2>1. Why retention</h2>
+          <p>I'm a powerlifter, so I've spent a lot of time in gyms. The hard part of fitness isn't buying a membership. It's showing up in week 3, week 8, week 20.</p>
+          <p>For a gym business, this matters twice:</p>
+          <ol>
+            <li><strong>Renewals:</strong> a member who stops coming is unlikely to renew.</li>
+            <li><strong>Word of mouth:</strong> a member who gets results brings friends. One who quits doesn't.</li>
+          </ol>
+          <p>So I asked one question: <strong>what does the Cult app do for a member who has already paid?</strong></p>
+          <p data-draft>add 2–3 lines from member chats about when and why they stopped going</p>
+        </section>
+
+        <section class="read-section" id="section-2">
+          <h2>2. The app today</h2>
+          <p>I went through all 5 tabs (Home, Fitness, Sports, Store, Transform), the gym list and the activity sheet behind the profile photo.</p>
+          <p class="tab-kicker">Every tab opens with an offer</p>
+          <div class="journey journey--film tab-strip">
+            <button class="journey-nav" type="button" data-dir="-1" aria-label="Show earlier screens">←</button>
+            <div class="journey-track" id="journey-track" tabindex="0">
+              <figure>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/cultfit/before/01-home.webp" data-alt="Cult home tab with a Year End Sale banner">
+                  <span class="phone-frame phone-frame--strip">
+                    <img src="/assets/img/case-studies/cultfit/before/01-home.webp" width="900" height="2010" alt="Cult home tab with a Year End Sale banner" loading="lazy" />
+                  </span>
+                </button>
+                <figcaption>Home</figcaption>
+              </figure>
+              <figure>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/cultfit/before/02-fitness.webp" data-alt="Cult fitness tab with a sale banner">
+                  <span class="phone-frame phone-frame--strip">
+                    <img src="/assets/img/case-studies/cultfit/before/02-fitness.webp" width="900" height="2010" alt="Cult fitness tab with a sale banner" loading="lazy" />
+                  </span>
+                </button>
+                <figcaption>Fitness</figcaption>
+              </figure>
+              <figure>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/cultfit/before/03-sports.webp" data-alt="Cult sports tab with a sale banner">
+                  <span class="phone-frame phone-frame--strip">
+                    <img src="/assets/img/case-studies/cultfit/before/03-sports.webp" width="900" height="2010" alt="Cult sports tab with a sale banner" loading="lazy" />
+                  </span>
+                </button>
+                <figcaption>Sports</figcaption>
+              </figure>
+              <figure>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/cultfit/before/04-store.webp" data-alt="Cult store tab with merchandise">
+                  <span class="phone-frame phone-frame--strip">
+                    <img src="/assets/img/case-studies/cultfit/before/04-store.webp" width="900" height="2010" alt="Cult store tab with merchandise" loading="lazy" />
+                  </span>
+                </button>
+                <figcaption>Store</figcaption>
+              </figure>
+              <figure>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/cultfit/before/05-transform.webp" data-alt="Cult transform tab with a sale banner">
+                  <span class="phone-frame phone-frame--strip">
+                    <img src="/assets/img/case-studies/cultfit/before/05-transform.webp" width="900" height="2010" alt="Cult transform tab with a sale banner" loading="lazy" />
+                  </span>
+                </button>
+                <figcaption>Transform</figcaption>
+              </figure>
+            </div>
+            <button class="journey-nav" type="button" data-dir="1" aria-label="Show later screens">→</button>
+          </div>
+
+          <figure class="tracker-feature">
+            <p class="tracker-kicker">The hidden tracker</p>
+            <button type="button" class="ba-open" data-full="/assets/img/case-studies/cultfit/before/07-profile-sheet.webp" data-alt="Activity sheet behind the profile photo, weekly goal 0 of 3">
+              <span class="phone-frame phone-frame--feature">
+                <img src="/assets/img/case-studies/cultfit/before/07-profile-sheet.webp" width="900" height="2010" alt="Activity sheet behind the profile photo, weekly goal 0 of 3" loading="lazy" />
+              </span>
+            </button>
+            <figcaption>Profile photo → activity sheet</figcaption>
+          </figure>
+
+          <p>What I saw:</p>
+          <div class="table-wrap">
+            <table class="read-table">
+              <thead>
+                <tr>
+                  <th scope="col">Where</th>
+                  <th scope="col">What happens</th>
+                  <th scope="col">Why it matters for retention</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Where">All 5 tabs</td>
+                  <td data-label="What happens">Each one opens with a sale or offer banner ("Year End Sale", "Extra ₹2,500 OFF", "Price drop")</td>
+                  <td data-label="Why it matters for retention">The first thing a paying member sees is an offer for someone who hasn't bought yet</td>
+                </tr>
+                <tr>
+                  <td data-label="Where">Profile photo → activity sheet</td>
+                  <td data-label="What happens">A weekly goal: <strong>0/3 this week</strong>, and a scale that says "most cult athletes" do 3–5 workouts</td>
+                  <td data-label="Why it matters for retention">Good idea, but it's one tap deep. Most members won't find it</td>
+                </tr>
+                <tr>
+                  <td data-label="Where">Activity sheet</td>
+                  <td data-label="What happens">Shows a general health fact ("Regular exercise can boost your immune system…")</td>
+                  <td data-label="Why it matters for retention">Nothing changes when you hit your goal. No payoff for showing up</td>
+                </tr>
+                <tr>
+                  <td data-label="Where">Activity sheet</td>
+                  <td data-label="What happens">My squad, workout plan, past sessions</td>
+                  <td data-label="Why it matters for retention">The building blocks for habits already exist</td>
+                </tr>
+                <tr>
+                  <td data-label="Where">Offer banners</td>
+                  <td data-label="What happens">"1-Month Membership Pause" is sold as a perk</td>
+                  <td data-label="Why it matters for retention">Cult already knows members take breaks. That helps later</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>The key insight:</strong> Cult already measures the right thing (workouts per week). It just doesn't <em>reward</em> it.</p>
+          <p data-draft>add the 7-day notification log: what Cult sends a member in a normal week</p>
+        </section>
+
+        <section class="read-section" id="section-3">
+          <h2>3. Steelman first: why it works this way</h2>
+          <p class="table-note">Why Cult probably does this</p>
+          <div class="table-wrap">
+            <table class="read-table">
+              <thead>
+                <tr>
+                  <th scope="col">What I noticed</th>
+                  <th scope="col">Likely business reason</th>
+                  <th scope="col">My take</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="What I noticed">Sale banner on every tab</td>
+                  <td data-label="Likely business reason">It's year-end sale season. New sales and upgrades drive revenue</td>
+                  <td data-label="My take">Fair. But a member who already paid should see their progress first, and the sale second</td>
+                </tr>
+                <tr>
+                  <td data-label="What I noticed">Weekly goal hidden behind the profile photo</td>
+                  <td data-label="Likely business reason">A clean home screen. Not everyone wants to be tracked</td>
+                  <td data-label="My take">Keep it optional, but put a small progress card on Home for members</td>
+                </tr>
+                <tr>
+                  <td data-label="What I noticed">Health fact instead of a reward</td>
+                  <td data-label="Likely business reason">Rewards cost money, and a fact costs nothing</td>
+                  <td data-label="My take">True. So the rewards should be paid for by someone else: brands</td>
+                </tr>
+                <tr>
+                  <td data-label="What I noticed">Membership pause sold as a perk</td>
+                  <td data-label="Likely business reason">Members who can pause are less likely to cancel</td>
+                  <td data-label="My take"><strong>Reuse it.</strong> Offer a pause to members who need a break, instead of losing them</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="read-section" id="section-4">
+          <h2>4. The idea: Show-up Rewards, paid for by brands</h2>
+          <p><strong>Members unlock small rewards for showing up. They collect them at the gym desk on their next visit. Nutrition brands pay for the samples.</strong></p>
+          <p>Everyone gets something:</p>
+          <ul class="stake-grid">
+            <li>
+              <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="8" r="3.2"></circle>
+                <path d="M5 19.5c1.2-3 3.4-4.5 7-4.5s5.8 1.5 7 4.5"></path>
+              </svg>
+              <h3>Member</h3>
+              <p>The member gets a reason to go this week, and something useful for training.</p>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="12" r="7"></circle>
+                <path d="M12 8.5v7M8.5 12h7"></path>
+              </svg>
+              <h3>Cult</h3>
+              <p>Cult gets more active members, more renewals, and a new revenue stream from brands.</p>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M4 12.5 12 4.5h6.5V11L10.5 19 4 12.5z"></path>
+                <circle cx="16.2" cy="7.8" r="1"></circle>
+              </svg>
+              <h3>Brand</h3>
+              <p>The brand gets its product into the hands of people who actually train, and sees how many collected it.</p>
+            </li>
+          </ul>
+
+          <p><strong>The reward ladder</strong> (frequent at first, when quitting is most likely, then spaced out, but it never ends):</p>
+          <div class="hold-layout ladder-layout">
+            <ol class="hold-timeline">
+              <li class="hold-step">
+                <span class="hold-num">1</span>
+                <strong>Week 1:</strong> 3 workouts → electrolyte pack
+              </li>
+              <li class="hold-step">
+                <span class="hold-num">2</span>
+                <strong>Every week:</strong> hit your weekly goal → protein sample
+              </li>
+              <li class="hold-step">
+                <span class="hold-num">3</span>
+                <strong>Day 30:</strong> 8 workouts → Cult T-shirt
+              </li>
+              <li class="hold-step">
+                <span class="hold-num">4</span>
+                <strong>Day 60:</strong> 16 workouts → protein snack box
+              </li>
+              <li class="hold-step">
+                <span class="hold-num">5</span>
+                <strong>Day 90:</strong> 24 workouts → EAA pack + brand coupon
+              </li>
+              <li class="hold-step">
+                <span class="hold-num">6</span>
+                <strong>6 months</strong> (active every month) → Cult gym bag
+              </li>
+              <li class="hold-step">
+                <span class="hold-num">7</span>
+                <strong>1 year</strong> → gold badge + priority booking
+              </li>
+              <li class="hold-step">
+                <span class="hold-num">8</span>
+                <strong>Every quarter after that:</strong> a surprise drop, for as long as you stay active
+              </li>
+            </ol>
+            <div class="hold-sticky">
+              <button type="button" class="ba-open" data-full="/assets/img/case-studies/cultfit/after/05-rewards-ladder.webp" data-alt="My rewards ladder: collected, ready, in progress and locked">
+                <span class="phone-frame">
+                  <img src="/assets/img/case-studies/cultfit/after/05-rewards-ladder.webp" width="780" height="1688" alt="My rewards ladder: collected, ready, in progress and locked" />
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <p><strong>Who supplies what:</strong> brands supply consumables (protein, EAA, electrolytes, protein snacks). Cult supplies merchandise (T-shirt, gym bag) from its own Store.</p>
+          <p><strong>Where it lives (no new tab):</strong></p>
+          <ul class="place-chips">
+            <li><strong>Home card</strong> A reward card on Home, above the sale banner, for members only</li>
+            <li><strong>Unlocked screen</strong> A "Reward unlocked" screen right after the workout that earns it</li>
+            <li><strong>My rewards tile</strong> A "My rewards" tile in the existing activity sheet, next to My squad</li>
+            <li><strong>Notifications</strong> A push notification when a reward is ready, and a comeback nudge after a missed week</li>
+          </ul>
+        </section>
+
+        <section class="read-section" id="section-5">
+          <h2>5. Key decisions</h2>
+          <div class="decision-list">
+            <article class="decision-card">
+              <h3>What do we reward?</h3>
+              <p class="decision-choice">Showing up (workouts), never dropping off</p>
+              <p>Reward the habit we want</p>
+            </article>
+            <article class="decision-card">
+              <h3>Where do members collect?</h3>
+              <p class="decision-choice">At the gym desk, on the next visit</p>
+              <p>The reward itself brings them back once more. No delivery cost</p>
+            </article>
+            <article class="decision-card">
+              <h3>Pre-workout as a reward?</h3>
+              <p class="decision-choice">No</p>
+              <p>Stimulants aren't right for everyone. Only safe, everyday products</p>
+            </article>
+            <article class="decision-card">
+              <h3>Who sees member data?</h3>
+              <p class="decision-choice">Only Cult. Brands see totals only</p>
+              <p>Members' trust matters more than any brand deal</p>
+            </article>
+            <article class="decision-card">
+              <h3>Does the ladder end at day 90?</h3>
+              <p class="decision-choice">No. Quarterly surprise drops, forever</p>
+              <p>A reward plan that stops creates a new drop-off point</p>
+            </article>
+            <article class="decision-card">
+              <h3>A missed week?</h3>
+              <p class="decision-choice">A comeback reward, at most once a month</p>
+              <p>Helps people return without making skipping worth it</p>
+            </article>
+            <article class="decision-card">
+              <h3>A new tab for rewards?</h3>
+              <p class="decision-choice">No. Home card + activity sheet + notifications</p>
+              <p>Build on what members already use</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="read-section" id="section-6">
+          <h2>6. The redesign</h2>
+
+          <article class="ba-item">
+            <h3>1. Home reward card</h3>
+            <p>this week's progress and the next reward, above the sale banner.</p>
+            <div class="ba-pair">
+              <div class="ba-side">
+                <p class="mono">Before</p>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/cultfit/before/01-home.webp" data-alt="Cult home tab with a sale banner">
+                  <span class="phone-frame phone-frame--pair">
+                    <img src="/assets/img/case-studies/cultfit/before/01-home.webp" width="900" height="2010" alt="Cult home tab with a sale banner" loading="lazy" />
+                  </span>
+                </button>
+              </div>
+              <div class="ba-side">
+                <p class="mono">After</p>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/cultfit/after/01-home-reward-card.webp" data-alt="Home screen with a weekly reward card above the sale banner">
+                  <span class="phone-frame phone-frame--pair">
+                    <img src="/assets/img/case-studies/cultfit/after/01-home-reward-card.webp" width="780" height="1688" alt="Home screen with a weekly reward card above the sale banner" loading="lazy" />
+                  </span>
+                </button>
+              </div>
+            </div>
+            <p class="ba-caption"><em>Before: 01 · After: 01</em></p>
+          </article>
+
+          <article class="ba-item">
+            <h3>2. Reward unlocked</h3>
+            <p>right after the 3rd workout. "Collect at the desk on your next visit."</p>
+            <div class="ba-single">
+              <button type="button" class="ba-open" data-full="/assets/img/case-studies/cultfit/after/02-reward-unlocked.webp" data-alt="Reward unlocked, collect at the desk on your next visit">
+                <span class="phone-frame phone-frame--pair">
+                  <img src="/assets/img/case-studies/cultfit/after/02-reward-unlocked.webp" width="780" height="1688" alt="Reward unlocked, collect at the desk on your next visit" loading="lazy" />
+                </span>
+              </button>
+            </div>
+            <p class="ba-caption"><em>After: 02</em></p>
+          </article>
+
+          <article class="ba-item">
+            <h3>3. Desk pickup</h3>
+            <p>a QR code the desk scans once. Valid for 7 days. Can swap the reward for an electrolyte pack.</p>
+            <div class="ba-single">
+              <button type="button" class="ba-open" data-full="/assets/img/case-studies/cultfit/after/03-desk-pickup.webp" data-alt="Desk pickup QR code, valid for 7 days">
+                <span class="phone-frame phone-frame--pair">
+                  <img src="/assets/img/case-studies/cultfit/after/03-desk-pickup.webp" width="780" height="1688" alt="Desk pickup QR code, valid for 7 days" loading="lazy" />
+                </span>
+              </button>
+            </div>
+            <p class="ba-caption"><em>After: 03</em></p>
+          </article>
+
+          <article class="ba-item">
+            <h3>4. Activity sheet</h3>
+            <p>the same weekly ring, but the health fact becomes "1 more workout to unlock this week's reward", plus a new <strong>My rewards</strong> tile.</p>
+            <div class="ba-pair">
+              <div class="ba-side">
+                <p class="mono">Before</p>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/cultfit/before/07-profile-sheet.webp" data-alt="Activity sheet with a general health fact">
+                  <span class="phone-frame phone-frame--pair">
+                    <img src="/assets/img/case-studies/cultfit/before/07-profile-sheet.webp" width="900" height="2010" alt="Activity sheet with a general health fact" loading="lazy" />
+                  </span>
+                </button>
+              </div>
+              <div class="ba-side">
+                <p class="mono">After</p>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/cultfit/after/04-profile-rewards.webp" data-alt="Activity sheet with a reward countdown and a My rewards tile">
+                  <span class="phone-frame phone-frame--pair">
+                    <img src="/assets/img/case-studies/cultfit/after/04-profile-rewards.webp" width="780" height="1688" alt="Activity sheet with a reward countdown and a My rewards tile" loading="lazy" />
+                  </span>
+                </button>
+              </div>
+            </div>
+            <p class="ba-caption"><em>Before: 07 · After: 04</em></p>
+          </article>
+
+          <article class="ba-item">
+            <h3>5. My rewards</h3>
+            <p>the full ladder: collected, ready, in progress and locked.</p>
+            <div class="ba-single">
+              <button type="button" class="ba-open" data-full="/assets/img/case-studies/cultfit/after/05-rewards-ladder.webp" data-alt="My rewards ladder: collected, ready, in progress and locked">
+                <span class="phone-frame phone-frame--pair">
+                  <img src="/assets/img/case-studies/cultfit/after/05-rewards-ladder.webp" width="780" height="1688" alt="My rewards ladder: collected, ready, in progress and locked" loading="lazy" />
+                </span>
+              </button>
+            </div>
+            <p class="ba-caption"><em>After: 05</em></p>
+          </article>
+
+          <article class="ba-item">
+            <h3>6. Comeback</h3>
+            <p>after a missed week, "No guilt, life happens", an easy 30-minute session, and a pause option.</p>
+            <div class="ba-single">
+              <button type="button" class="ba-open" data-full="/assets/img/case-studies/cultfit/after/06-comeback.webp" data-alt="Comeback reward after a missed week, with a pause option">
+                <span class="phone-frame phone-frame--pair">
+                  <img src="/assets/img/case-studies/cultfit/after/06-comeback.webp" width="780" height="1688" alt="Comeback reward after a missed week, with a pause option" loading="lazy" />
+                </span>
+              </button>
+            </div>
+            <p class="ba-caption"><em>After: 06</em></p>
+          </article>
+
+          <article class="ba-item">
+            <h3>7. Brand dashboard</h3>
+            <p>samples collected, pickup rate and coupon use by milestone. Totals only, no personal data.</p>
+            <button type="button" class="ba-open" data-full="/assets/img/case-studies/cultfit/after/07-brand-dashboard.webp" data-alt="Brand partner dashboard. Dummy data for illustration.">
+              <span class="browser-frame">
+                <span class="browser-chrome" aria-hidden="true"><i></i><i></i><i></i></span>
+                <img src="/assets/img/case-studies/cultfit/after/07-brand-dashboard.webp" width="1600" height="1067" alt="Brand partner dashboard. Dummy data for illustration." loading="lazy" />
+              </span>
+            </button>
+            <p class="ba-caption"><em>After: 07</em></p>
+            <p class="dummy-note">Dummy data for illustration</p>
+          </article>
+          <p class="ba-note">Names, centres and all dashboard numbers are dummy data.</p>
+        </section>
+
+        <section class="read-section" id="section-7">
+          <h2>7. The business model</h2>
+          <p>Most retention ideas are a cost. This one can pay for itself.</p>
+          <div class="value-loop">
+            <div class="value-box"><strong>Brand</strong></div>
+            <p class="value-link">pays per sample</p>
+            <div class="value-box"><strong>Cult</strong></div>
+            <p class="value-link">gives rewards</p>
+            <div class="value-box"><strong>Member</strong></div>
+            <p class="value-link value-link--return">shows up more, back to Cult</p>
+          </div>
+          <ul>
+            <li><strong>Brands pay per sample collected.</strong> Sampling is already a normal marketing cost for nutrition brands. Here, they reach people who train several times a week, and they only pay when a member picks up the product.</li>
+            <li><strong>Cult keeps the data.</strong> Brands get totals: samples collected, pickup rate, coupon use. Never names or phone numbers.</li>
+            <li><strong>Cult merchandise</strong> (T-shirt, gym bag) is a cost, but it's also free advertising when members wear it.</li>
+          </ul>
+          <p>How I'd judge the value of one member:</p>
+          <blockquote class="formula">
+            <p><strong>Value per member = (membership revenue per month × months they stay) + brand revenue per member</strong></p>
+          </blockquote>
+          <p>Show-up Rewards tries to grow both parts: members stay longer, and each active member earns brand revenue.</p>
+          <p>The cost per sample is not set here. It would be agreed with brands in the pilot.</p>
+          <button type="button" class="ba-open" data-full="/assets/img/case-studies/cultfit/after/07-brand-dashboard.webp" data-alt="Brand partner dashboard with totals only. Dummy data for illustration.">
+            <span class="browser-frame">
+              <span class="browser-chrome" aria-hidden="true"><i></i><i></i><i></i></span>
+              <img src="/assets/img/case-studies/cultfit/after/07-brand-dashboard.webp" width="1600" height="1067" alt="Brand partner dashboard with totals only. Dummy data for illustration." loading="lazy" />
+            </span>
+          </button>
+          <p class="ba-caption">Brands see totals only</p>
+          <p class="dummy-note">Dummy data for illustration</p>
+        </section>
+
+        <section class="read-section" id="section-8">
+          <h2>8. Measuring success</h2>
+          <div class="metric-grid metric-grid--quad">
+            <article class="metric-card">
+              <p class="mono">Primary</p>
+              <p>% of new members who work out at least once in week 12</p>
+            </article>
+            <article class="metric-card">
+              <p class="mono">Supporting</p>
+              <p>Workouts per member per week · % of members who hit their weekly goal · Reward pickup rate · Renewal rate at the end of the plan</p>
+            </article>
+            <article class="metric-card">
+              <p class="mono">Business</p>
+              <p>Brand revenue per active member · Cost per retained member</p>
+            </article>
+            <article class="metric-card">
+              <p class="mono">Guardrails</p>
+              <p>Fake check-ins (check-in without a workout) · Desk time per pickup · Stock-outs · Complaints · Members who only come for rewards and stop when they slow down</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="read-section" id="section-9">
+          <h2>9. Rollout and assumptions</h2>
+          <ul>
+            <li><strong>Pilot:</strong> an A/B test with new members at a few Bangalore centres, for one plan cycle.</li>
+          </ul>
+          <div class="rollout">
+            <article class="rollout-card">
+              <h3>V1 (weekly reward, one brand)</h3>
+              <p>weekly reward + Home card + desk pickup, with one brand partner.</p>
+            </article>
+            <p class="rollout-arrow">only if V1 works</p>
+            <article class="rollout-card">
+              <h3>V2 (full ladder + dashboard)</h3>
+              <p>the full ladder, comeback rewards, more brands and the brand dashboard, only if V1 lifts week-12 activity.</p>
+            </article>
+          </div>
+          <ul>
+            <li><strong>Assumption:</strong> brands will pay per sample collected. To test this, I'd start with one brand before building the dashboard.</li>
+            <li><strong>Assumption:</strong> gym desks can handle pickups. A QR scan should take a few seconds.</li>
+            <li data-draft>Success target: set after member chats</li>
+          </ul>
+        </section>
+
+        <section class="read-section" id="section-10">
+          <h2>10. Risks</h2>
+          <ul>
+            <li><strong>Gaming:</strong> members could check in without working out. Mitigation: count only a real check-in (class attendance or gym entry), one reward per week.</li>
+            <li><strong>Rewards replace motivation:</strong> people might only come for free stuff. Mitigation: small rewards, spaced out over time, and surprise drops instead of a price list.</li>
+            <li><strong>Stock-outs:</strong> a centre runs out. Mitigation: the reward moves to the next visit at any Cult centre.</li>
+            <li><strong>Brand pressure for data:</strong> brands may ask for member details. Mitigation: totals only, written into the contract.</li>
+            <li><strong>Allergies and diet:</strong> whey isn't for everyone. Mitigation: every reward can be swapped for an electrolyte pack.</li>
+          </ul>
+        </section>
+
+        <section class="read-section" id="section-11">
+          <h2>11. What I learned</h2>
+          <ul>
+            <li>Look for what the product already measures. Cult tracks weekly workouts, so the feature is a reward on top, not a new system.</li>
+            <li>A retention feature is easier to approve when it brings in revenue, not just cost.</li>
+            <li>Reward plans need an "after": if rewards stop at day 90, day 91 becomes the new drop-off point.</li>
+          </ul>
+        </section>
+
+        <p class="read-disclaimer">Independent concept work. Not affiliated with Cult.fit. Redesign screens and dashboard numbers use dummy data.</p>
+
+        <nav class="read-end" aria-label="More case studies">
+          <a href="/case-studies/bookmyshow.html">Previous: BookMyShow</a>
+          <p class="read-next">Next case study <span>Coming soon</span></p>
+          <a href="/#cases">Back to all case studies</a>
+        </nav>
+      </main>
+    </div>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">Close</button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous image">←</button>
+      <img id="lightbox-image" alt="" />
+      <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next image">→</button>
+    </dialog>
+
+    <script src="/assets/js/main.js"></script>
+    <script src="/assets/js/case-study.js?v=5"></script>
+  </body>
+</html>

@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BookMyShow: Hold &amp; Split for group bookings — Ravneet</title>
+    <meta
+      name="description"
+      content="When friends go to a movie, one person books and pays for everyone, then chases the money on a group chat. Groups bigger than 10 can't even book in one go."
+    />
+    <meta property="og:title" content="BookMyShow: Hold &amp; Split for group bookings" />
+    <meta
+      property="og:description"
+      content="When friends go to a movie, one person books and pays for everyone, then chases the money on a group chat. Groups bigger than 10 can't even book in one go."
+    />
+    <meta property="og:image" content="/assets/img/case-studies/bookmyshow/after/06-tracker.webp" />
+    <meta property="og:type" content="article" />
+    <meta name="theme-color" content="#0F1012" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/style.css?v=6" />
+    <script>
+      if (/(?:^|[?&])preview=1(?:&|$)/.test(location.search)) {
+        document.documentElement.classList.add("is-preview");
+      }
+    </script>
+  </head>
+  <body class="case-read" data-story="bookmyshow">
+    <a class="skip" href="#content">Skip to content</a>
+
+    <header class="site-header is-sticky">
+      <nav class="nav wrap" aria-label="Primary">
+        <a class="wordmark" href="/">Ravneet</a>
+        <div class="nav-links">
+          <a href="/">Home</a>
+          <a href="/experience.html">Experience</a>
+          <a href="/#cases" aria-current="page">Case Studies</a>
+          <a href="/writing.html">Writing</a>
+          <a href="/about.html">About</a>
+          <a class="pill" href="/assets/resume.pdf" download>Resume ↓</a>
+        </div>
+      </nav>
+      <div class="read-progress" id="read-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Reading progress">
+        <span id="read-progress-fill"></span>
+      </div>
+    </header>
+
+    <div class="read-shell wrap">
+      <nav class="read-toc" aria-label="On this page">
+        <p class="mono">On this page</p>
+        <ol>
+          <li><a href="#tldr">TL;DR</a></li>
+          <li><a href="#glance">At a glance</a></li>
+          <li><a href="#section-1">1. Why group bookings</a></li>
+          <li><a href="#section-2">2. The funnel today</a></li>
+          <li><a href="#section-3">3. Steelman first</a></li>
+          <li><a href="#section-4">4. Hold &amp; Split</a></li>
+          <li><a href="#section-5">5. Key decisions</a></li>
+          <li><a href="#section-6">6. The redesign</a></li>
+          <li><a href="#section-7">7. Measuring success</a></li>
+          <li><a href="#section-8">8. Rollout</a></li>
+          <li><a href="#section-9">9. Risks</a></li>
+          <li><a href="#section-10">10. What I learned</a></li>
+        </ol>
+      </nav>
+
+      <main id="content" class="read-main">
+        <header class="read-hero">
+          <p class="mono tag-pill">Funnel conversion</p>
+          <h1>BookMyShow: Hold &amp; Split for group bookings</h1>
+          <p class="read-meta">Independent case study · December 2026 · 8 min read</p>
+        </header>
+
+        <section class="tldr-box" id="tldr">
+          <h2>TL;DR</h2>
+          <ul>
+            <li><strong>Problem:</strong> When friends go to a movie, one person books and pays for everyone, then chases the money on a group chat. Groups bigger than 10 can't even book in one go.</li>
+            <li><strong>What I found:</strong> The flow has no group option at all. The seat picker stops at 10. The ₹40-per-seat fee only appears after seat selection, which makes splitting the cost harder.</li>
+            <li><strong>What I'd build:</strong> <strong>Hold &amp; Split.</strong> The organiser pays for their own seat, friends pay their share from a link, and BookMyShow holds their seats. The free hold reuses the ~10-minute payment lock that already exists. Longer holds cost a small fee.</li>
+            <li><strong>How I'd measure it:</strong> % of group booking attempts (3+ seats) that end in a fully paid booking.</li>
+          </ul>
+        </section>
+
+        <section class="glance-card" id="glance">
+          <h2>At a glance</h2>
+          <dl class="glance-grid">
+            <div>
+              <dt>Product</dt>
+              <dd>BookMyShow Android app</dd>
+            </div>
+            <div>
+              <dt>Problem area</dt>
+              <dd>Funnel conversion: group bookings (3+ seats)</dd>
+            </div>
+            <div>
+              <dt>My role</dt>
+              <dd>Independent case study: walkthrough, analysis, product concept, redesign</dd>
+            </div>
+            <div>
+              <dt>Method</dt>
+              <dd>Full booking walkthrough (12 screens), steelman of each friction, user chats (in progress)</dd>
+            </div>
+            <div>
+              <dt>Note</dt>
+              <dd>Redesign screens use dummy data</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="read-section" id="section-1">
+          <h2>1. Why group bookings</h2>
+          <p>In my college, groups of 8, 10, even 15 friends went to movies together. One person always booked for everyone, then spent days collecting money.</p>
+          <p>That organiser carries three risks:</p>
+          <ol>
+            <li><strong>Money risk:</strong> they pay for everyone and hope friends pay back.</li>
+            <li><strong>Time risk:</strong> seats can sell out while the group decides.</li>
+            <li><strong>Size risk:</strong> a group of 15 needs two separate bookings and may not sit together.</li>
+          </ol>
+          <p>BookMyShow is a well-run product, so this case study is not about "fixing" it. It's about one segment, groups, whose job the current flow doesn't fully serve.</p>
+        </section>
+
+        <section class="read-section" id="section-2">
+          <h2>2. The funnel today</h2>
+          <p>I booked 5 seats for a 3D show at a Gurgaon cinema, as a guest. It took <strong>11 steps from home to the card screen</strong>.</p>
+          <ol class="funnel" aria-label="Eleven steps from home to the card screen">
+            <li>Home</li>
+            <li>Movie</li>
+            <li>Format</li>
+            <li>Showtimes</li>
+            <li class="is-pain">Seat count</li>
+            <li>Seat map</li>
+            <li>Terms</li>
+            <li>Contact</li>
+            <li class="is-pain">Confirm</li>
+            <li>Payment</li>
+            <li>Card</li>
+          </ol>
+          <p>What I saw:</p>
+          <div class="table-wrap">
+            <table class="read-table">
+              <thead>
+                <tr>
+                  <th scope="col">Step</th>
+                  <th scope="col">What happens</th>
+                  <th scope="col">Why it matters for groups</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Step">Seat count</td>
+                  <td data-label="What happens">The picker stops at <strong>10</strong></td>
+                  <td data-label="Why it matters for groups">A group of 15 needs two bookings</td>
+                </tr>
+                <tr>
+                  <td data-label="Step">Seat map</td>
+                  <td data-label="What happens">Button says <strong>"Pay ₹1200"</strong></td>
+                  <td data-label="Why it matters for groups">Looks like the full price</td>
+                </tr>
+                <tr>
+                  <td data-label="Step">Confirm booking</td>
+                  <td data-label="What happens"><strong>₹200.60 convenience fee</strong> added, total ₹1,400.60</td>
+                  <td data-label="Why it matters for groups">About ₹40 per seat appears late, so everyone's share changes</td>
+                </tr>
+                <tr>
+                  <td data-label="Step">Confirm booking</td>
+                  <td data-label="What happens">"Cancellation unavailable" at this venue</td>
+                  <td data-label="Why it matters for groups">The organiser can't undo a booking if friends drop out</td>
+                </tr>
+                <tr>
+                  <td data-label="Step">Payment</td>
+                  <td data-label="What happens">One payer for all seats</td>
+                  <td data-label="Why it matters for groups">No way to split</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="journey journey--film">
+            <button class="journey-nav" type="button" data-dir="-1" aria-label="Show earlier screens">←</button>
+            <div class="journey-track" id="journey-track" tabindex="0">
+              <figure>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/bookmyshow/before/01-home.webp" data-alt="BookMyShow home, Welcome Guest">
+                  <span class="phone-frame phone-frame--strip">
+                    <img src="/assets/img/case-studies/bookmyshow/before/01-home.webp" width="900" height="2010" alt="BookMyShow home, Welcome Guest" loading="lazy" />
+                  </span>
+                </button>
+                <figcaption><span class="step-num">1</span> Home</figcaption>
+              </figure>
+              <figure>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/bookmyshow/before/02-movie-page.webp" data-alt="Ramayana movie page with Book tickets">
+                  <span class="phone-frame phone-frame--strip">
+                    <img src="/assets/img/case-studies/bookmyshow/before/02-movie-page.webp" width="900" height="2010" alt="Ramayana movie page with Book tickets" loading="lazy" />
+                  </span>
+                </button>
+                <figcaption><span class="step-num">2</span> Movie</figcaption>
+              </figure>
+              <figure>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/bookmyshow/before/03-language-format.webp" data-alt="Select language and format sheet">
+                  <span class="phone-frame phone-frame--strip">
+                    <img src="/assets/img/case-studies/bookmyshow/before/03-language-format.webp" width="900" height="2010" alt="Select language and format sheet" loading="lazy" />
+                  </span>
+                </button>
+                <figcaption><span class="step-num">3</span> Format</figcaption>
+              </figure>
+              <figure>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/bookmyshow/before/04-showtimes.webp" data-alt="Cinemas and showtimes">
+                  <span class="phone-frame phone-frame--strip">
+                    <img src="/assets/img/case-studies/bookmyshow/before/04-showtimes.webp" width="900" height="2010" alt="Cinemas and showtimes" loading="lazy" />
+                  </span>
+                </button>
+                <figcaption><span class="step-num">4</span> Showtimes</figcaption>
+              </figure>
+              <figure>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/bookmyshow/before/05-seat-count.webp" data-alt="How many seats, picker stops at 10">
+                  <span class="phone-frame phone-frame--strip">
+                    <img src="/assets/img/case-studies/bookmyshow/before/05-seat-count.webp" width="900" height="2010" alt="How many seats, picker stops at 10" loading="lazy" />
+                  </span>
+                </button>
+                <figcaption class="is-pain"><span class="step-num">5</span> Seat count</figcaption>
+              </figure>
+              <figure>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/bookmyshow/before/06-seat-map.webp" data-alt="Full seat map">
+                  <span class="phone-frame phone-frame--strip">
+                    <img src="/assets/img/case-studies/bookmyshow/before/06-seat-map.webp" width="900" height="2010" alt="Full seat map" loading="lazy" />
+                  </span>
+                </button>
+                <figcaption><span class="step-num">6</span> Seat map</figcaption>
+              </figure>
+              <figure>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/bookmyshow/before/07-seats-selected.webp" data-alt="Five seats selected, Pay ₹1200">
+                  <span class="phone-frame phone-frame--strip">
+                    <img src="/assets/img/case-studies/bookmyshow/before/07-seats-selected.webp" width="900" height="2010" alt="Five seats selected, Pay ₹1200" loading="lazy" />
+                  </span>
+                </button>
+                <figcaption><span class="step-num">7</span> Seats selected</figcaption>
+              </figure>
+              <figure>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/bookmyshow/before/08-terms.webp" data-alt="Terms and Conditions sheet">
+                  <span class="phone-frame phone-frame--strip">
+                    <img src="/assets/img/case-studies/bookmyshow/before/08-terms.webp" width="900" height="2010" alt="Terms and Conditions sheet" loading="lazy" />
+                  </span>
+                </button>
+                <figcaption><span class="step-num">8</span> Terms</figcaption>
+              </figure>
+              <figure>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/bookmyshow/before/09-contact-details.webp" data-alt="Contact details form">
+                  <span class="phone-frame phone-frame--strip">
+                    <img src="/assets/img/case-studies/bookmyshow/before/09-contact-details.webp" width="900" height="2010" alt="Contact details form" loading="lazy" />
+                  </span>
+                </button>
+                <figcaption><span class="step-num">9</span> Contact</figcaption>
+              </figure>
+              <figure>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/bookmyshow/before/10-confirm-booking.webp" data-alt="Confirm booking with a ₹200.60 convenience fee">
+                  <span class="phone-frame phone-frame--strip">
+                    <img src="/assets/img/case-studies/bookmyshow/before/10-confirm-booking.webp" width="900" height="2010" alt="Confirm booking with a ₹200.60 convenience fee" loading="lazy" />
+                  </span>
+                </button>
+                <figcaption class="is-pain"><span class="step-num">10</span> Confirm</figcaption>
+              </figure>
+              <figure>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/bookmyshow/before/11-payment-options.webp" data-alt="Payment options">
+                  <span class="phone-frame phone-frame--strip">
+                    <img src="/assets/img/case-studies/bookmyshow/before/11-payment-options.webp" width="900" height="2010" alt="Payment options" loading="lazy" />
+                  </span>
+                </button>
+                <figcaption><span class="step-num">11</span> Payment</figcaption>
+              </figure>
+              <figure>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/bookmyshow/before/12-card-payment.webp" data-alt="Card details form">
+                  <span class="phone-frame phone-frame--strip">
+                    <img src="/assets/img/case-studies/bookmyshow/before/12-card-payment.webp" width="900" height="2010" alt="Card details form" loading="lazy" />
+                  </span>
+                </button>
+                <figcaption><span class="step-num">12</span> Card</figcaption>
+              </figure>
+            </div>
+            <button class="journey-nav" type="button" data-dir="1" aria-label="Show later screens">→</button>
+          </div>
+          <p data-draft>add the payment timer screenshot and what happens when it expires</p>
+        </section>
+
+        <section class="read-section" id="section-3">
+          <h2>3. Steelman first: why it works this way</h2>
+          <p>Before suggesting changes, I asked why BookMyShow probably designs it like this.</p>
+          <p class="table-note">Why BookMyShow probably does this</p>
+          <div class="table-wrap">
+            <table class="read-table">
+              <thead>
+                <tr>
+                  <th scope="col">What I noticed</th>
+                  <th scope="col">Likely business reason</th>
+                  <th scope="col">My take</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="What I noticed">Fee shown after seat selection</td>
+                  <td data-label="Likely business reason">A lower headline price gets the tap; the fee is revenue</td>
+                  <td data-label="My take">Fine for solo bookers. For groups, an all-in price <em>per person</em> makes splitting easier</td>
+                </tr>
+                <tr>
+                  <td data-label="What I noticed">One payer for all seats</td>
+                  <td data-label="Likely business reason">Simple, fewer failed payments, one ticket to manage</td>
+                  <td data-label="My take">Keep it as the default. Add split as an option for groups</td>
+                </tr>
+                <tr>
+                  <td data-label="What I noticed">10-seat cap</td>
+                  <td data-label="Likely business reason">Limits bulk buying and touting</td>
+                  <td data-label="My take">Keep a cap, but let verified group hosts go higher, with limits</td>
+                </tr>
+                <tr>
+                  <td data-label="What I noticed">Short payment lock (~10 min)</td>
+                  <td data-label="Likely business reason">Seats can't be held forever; cinemas want them sold</td>
+                  <td data-label="My take"><strong>Reuse it.</strong> This is the free tier of my feature</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p data-draft>add what District does differently</p>
+        </section>
+
+        <section class="read-section" id="section-4">
+          <h2>4. The idea: Hold &amp; Split</h2>
+          <p><strong>The organiser pays for their own seat. Friends pay their share from a link. BookMyShow holds their seats until they do.</strong></p>
+          <p>How it works:</p>
+          <div class="hold-layout">
+            <ol class="hold-timeline">
+              <li class="hold-step" data-src="/assets/img/case-studies/bookmyshow/after/01-seat-count.webp" data-alt="Seat count with a Booking for friends switch">
+                <span class="hold-num">1</span>
+                The organiser turns on <strong>Hold &amp; Split</strong> when picking the number of seats.
+              </li>
+              <li class="hold-step" data-src="/assets/img/case-studies/bookmyshow/after/02-seat-map.webp" data-alt="Seat map with the all-in price per person">
+                <span class="hold-num">2</span>
+                They pick seats and see the <strong>all-in price per person</strong> (₹240 ticket + ₹40 fee = ₹280).
+              </li>
+              <li class="hold-step" data-src="/assets/img/case-studies/bookmyshow/after/02-seat-map.webp" data-alt="Pay for my seat as the main button">
+                <span class="hold-num">3</span>
+                They pay for <strong>their own seat first</strong>. This shows commitment and stops fake holds.
+              </li>
+              <li class="hold-step" data-src="/assets/img/case-studies/bookmyshow/after/03-hold-time.webp" data-alt="Hold time options, 10 minutes free">
+                <span class="hold-num">4</span>
+                They choose a hold time: <strong>10 minutes free</strong> (the existing payment lock), or a <strong>longer hold for a small fee</strong>. Long holds are offered only for shows that aren't filling fast.
+              </li>
+              <li class="hold-step" data-src="/assets/img/case-studies/bookmyshow/after/04-share.webp" data-alt="Share screen with a group chat message">
+                <span class="hold-num">5</span>
+                They share one link to the group chat. Friends pay by UPI in the browser, with <strong>no app or login</strong>.
+              </li>
+              <li class="hold-step" data-src="/assets/img/case-studies/bookmyshow/after/06-tracker.webp" data-alt="Organiser tracker showing who has paid">
+                <span class="hold-num">6</span>
+                A tracker shows who has paid. When time runs out, the organiser <strong>pays for the rest or releases the seats</strong>.
+              </li>
+              <li class="hold-step" data-src="/assets/img/case-studies/bookmyshow/after/07-done.webp" data-alt="All five seats paid, each friend has a ticket">
+                <span class="hold-num">7</span>
+                Every friend gets <strong>their own ticket</strong>.
+              </li>
+            </ol>
+            <div class="hold-sticky">
+              <button type="button" class="ba-open" id="hold-open" data-full="/assets/img/case-studies/bookmyshow/after/01-seat-count.webp" data-alt="Seat count with a Booking for friends switch">
+                <span class="phone-frame">
+                  <img id="hold-phone" src="/assets/img/case-studies/bookmyshow/after/01-seat-count.webp" width="780" height="1688" alt="Seat count with a Booking for friends switch" />
+                </span>
+              </button>
+            </div>
+          </div>
+          <div class="hold-grid">
+            <figure>
+              <button type="button" class="ba-open" data-full="/assets/img/case-studies/bookmyshow/after/01-seat-count.webp" data-alt="Seat count with a Booking for friends switch">
+                <span class="phone-frame phone-frame--pair">
+                  <img src="/assets/img/case-studies/bookmyshow/after/01-seat-count.webp" width="780" height="1688" alt="Seat count with a Booking for friends switch" loading="lazy" />
+                </span>
+              </button>
+              <figcaption>1 · Seat count</figcaption>
+            </figure>
+            <figure>
+              <button type="button" class="ba-open" data-full="/assets/img/case-studies/bookmyshow/after/02-seat-map.webp" data-alt="Seat map with the all-in price per person">
+                <span class="phone-frame phone-frame--pair">
+                  <img src="/assets/img/case-studies/bookmyshow/after/02-seat-map.webp" width="780" height="1688" alt="Seat map with the all-in price per person" loading="lazy" />
+                </span>
+              </button>
+              <figcaption>2 · Seat map</figcaption>
+            </figure>
+            <figure>
+              <button type="button" class="ba-open" data-full="/assets/img/case-studies/bookmyshow/after/03-hold-time.webp" data-alt="Hold time options">
+                <span class="phone-frame phone-frame--pair">
+                  <img src="/assets/img/case-studies/bookmyshow/after/03-hold-time.webp" width="780" height="1688" alt="Hold time options" loading="lazy" />
+                </span>
+              </button>
+              <figcaption>3 · Hold time</figcaption>
+            </figure>
+            <figure>
+              <button type="button" class="ba-open" data-full="/assets/img/case-studies/bookmyshow/after/04-share.webp" data-alt="Share screen with a group chat message">
+                <span class="phone-frame phone-frame--pair">
+                  <img src="/assets/img/case-studies/bookmyshow/after/04-share.webp" width="780" height="1688" alt="Share screen with a group chat message" loading="lazy" />
+                </span>
+              </button>
+              <figcaption>4 · Share</figcaption>
+            </figure>
+            <figure>
+              <button type="button" class="ba-open" data-full="/assets/img/case-studies/bookmyshow/after/05-friend-view.webp" data-alt="Friend's payment page">
+                <span class="phone-frame phone-frame--pair">
+                  <img src="/assets/img/case-studies/bookmyshow/after/05-friend-view.webp" width="780" height="1688" alt="Friend's payment page" loading="lazy" />
+                </span>
+              </button>
+              <figcaption>5 · Friend's view</figcaption>
+            </figure>
+            <figure>
+              <button type="button" class="ba-open" data-full="/assets/img/case-studies/bookmyshow/after/06-tracker.webp" data-alt="Organiser tracker">
+                <span class="phone-frame phone-frame--pair">
+                  <img src="/assets/img/case-studies/bookmyshow/after/06-tracker.webp" width="780" height="1688" alt="Organiser tracker" loading="lazy" />
+                </span>
+              </button>
+              <figcaption>6 · Tracker</figcaption>
+            </figure>
+            <figure>
+              <button type="button" class="ba-open" data-full="/assets/img/case-studies/bookmyshow/after/07-done.webp" data-alt="All paid, each friend has a ticket">
+                <span class="phone-frame phone-frame--pair">
+                  <img src="/assets/img/case-studies/bookmyshow/after/07-done.webp" width="780" height="1688" alt="All paid, each friend has a ticket" loading="lazy" />
+                </span>
+              </button>
+              <figcaption>7 · Done</figcaption>
+            </figure>
+          </div>
+          <p><strong>Why it's low effort:</strong> BookMyShow already locks seats for about 10 minutes during payment. Hold &amp; Split shares that same window with the group. Only paid extensions hold longer.</p>
+        </section>
+
+        <section class="read-section" id="section-5">
+          <h2>5. Key decisions</h2>
+          <div class="decision-list">
+            <article class="decision-card">
+              <h3>The organiser pays for their own seat first</h3>
+              <p>Stops fake or abusive holds</p>
+            </article>
+            <article class="decision-card">
+              <h3>Each friend pays the hold fee, inside their share</h3>
+              <p>The person who needs more time pays for it</p>
+            </article>
+            <article class="decision-card">
+              <h3>Long holds only on shows with spare seats</h3>
+              <p>Protects cinemas from blocked seats on busy shows</p>
+            </article>
+            <article class="decision-card">
+              <h3>If a friend never pays, the organiser pays or releases the seat</h3>
+              <p>Clear outcome, no orphan seats</p>
+            </article>
+            <article class="decision-card">
+              <h3>V1 is the free hold and split. V2 is the paid extension</h3>
+              <p>Tests the core value before testing willingness to pay</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="read-section" id="section-6">
+          <h2>6. The redesign</h2>
+
+          <article class="ba-item">
+            <h3>1. Seat count</h3>
+            <p>a "Booking for friends?" switch, and more than 10 seats for groups.</p>
+            <div class="ba-pair">
+              <div class="ba-side">
+                <p class="mono">Before</p>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/bookmyshow/before/05-seat-count.webp" data-alt="How many seats, picker stops at 10">
+                  <span class="phone-frame phone-frame--pair">
+                    <img src="/assets/img/case-studies/bookmyshow/before/05-seat-count.webp" width="900" height="2010" alt="How many seats, picker stops at 10" loading="lazy" />
+                  </span>
+                </button>
+              </div>
+              <div class="ba-side">
+                <p class="mono">After</p>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/bookmyshow/after/01-seat-count.webp" data-alt="Seat count with Hold and Split switch">
+                  <span class="phone-frame phone-frame--pair">
+                    <img src="/assets/img/case-studies/bookmyshow/after/01-seat-count.webp" width="780" height="1688" alt="Seat count with Hold and Split switch" loading="lazy" />
+                  </span>
+                </button>
+              </div>
+            </div>
+            <p class="ba-caption"><em>Before: 05 · After: 01</em></p>
+          </article>
+
+          <article class="ba-item">
+            <h3>2. Seat map</h3>
+            <p>the all-in price per person, and "Pay for my seat" as the main button.</p>
+            <div class="ba-pair">
+              <div class="ba-side">
+                <p class="mono">Before</p>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/bookmyshow/before/07-seats-selected.webp" data-alt="Five seats selected, Pay ₹1200">
+                  <span class="phone-frame phone-frame--pair">
+                    <img src="/assets/img/case-studies/bookmyshow/before/07-seats-selected.webp" width="900" height="2010" alt="Five seats selected, Pay ₹1200" loading="lazy" />
+                  </span>
+                </button>
+              </div>
+              <div class="ba-side">
+                <p class="mono">After</p>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/bookmyshow/after/02-seat-map.webp" data-alt="Seat map with per-person price">
+                  <span class="phone-frame phone-frame--pair">
+                    <img src="/assets/img/case-studies/bookmyshow/after/02-seat-map.webp" width="780" height="1688" alt="Seat map with per-person price" loading="lazy" />
+                  </span>
+                </button>
+              </div>
+            </div>
+            <p class="ba-caption"><em>Before: 07 · After: 02</em></p>
+          </article>
+
+          <article class="ba-item">
+            <h3>3. Hold time</h3>
+            <p>10 minutes free, 30 minutes or 1 hour for a small fee, long holds greyed out on busy shows.</p>
+            <div class="ba-single">
+              <button type="button" class="ba-open" data-full="/assets/img/case-studies/bookmyshow/after/03-hold-time.webp" data-alt="Hold time options">
+                <span class="phone-frame phone-frame--pair">
+                  <img src="/assets/img/case-studies/bookmyshow/after/03-hold-time.webp" width="780" height="1688" alt="Hold time options" loading="lazy" />
+                </span>
+              </button>
+            </div>
+            <p class="ba-caption"><em>After: 03</em></p>
+            <p class="ba-note">Hold fees shown (₹10 / ₹20 per seat) are test values for the pilot, not final prices.</p>
+          </article>
+
+          <article class="ba-item">
+            <h3>4. Share</h3>
+            <p>a countdown and a ready message with the link and exact amount.</p>
+            <div class="ba-single">
+              <button type="button" class="ba-open" data-full="/assets/img/case-studies/bookmyshow/after/04-share.webp" data-alt="Share screen with message preview">
+                <span class="phone-frame phone-frame--pair">
+                  <img src="/assets/img/case-studies/bookmyshow/after/04-share.webp" width="780" height="1688" alt="Share screen with message preview" loading="lazy" />
+                </span>
+              </button>
+            </div>
+            <p class="ba-caption"><em>After: 04</em></p>
+          </article>
+
+          <article class="ba-item">
+            <h3>5. Friend's view</h3>
+            <p>opens in the browser: seat, timer, price breakdown, pay with UPI.</p>
+            <div class="ba-single">
+              <button type="button" class="ba-open" data-full="/assets/img/case-studies/bookmyshow/after/05-friend-view.webp" data-alt="Friend's view in the browser">
+                <span class="phone-frame phone-frame--pair">
+                  <img src="/assets/img/case-studies/bookmyshow/after/05-friend-view.webp" width="780" height="1688" alt="Friend's view in the browser" loading="lazy" />
+                </span>
+              </button>
+            </div>
+            <p class="ba-caption"><em>After: 05</em></p>
+          </article>
+
+          <article class="ba-item">
+            <h3>6. Organiser tracker</h3>
+            <p>who has paid, remind buttons, extend, then pay the rest or release.</p>
+            <div class="ba-single">
+              <button type="button" class="ba-open" data-full="/assets/img/case-studies/bookmyshow/after/06-tracker.webp" data-alt="Organiser tracker">
+                <span class="phone-frame phone-frame--pair">
+                  <img src="/assets/img/case-studies/bookmyshow/after/06-tracker.webp" width="780" height="1688" alt="Organiser tracker" loading="lazy" />
+                </span>
+              </button>
+            </div>
+            <p class="ba-caption"><em>After: 06</em></p>
+          </article>
+
+          <article class="ba-item">
+            <h3>7. Done</h3>
+            <p>everyone gets their own ticket.</p>
+            <div class="ba-pair">
+              <div class="ba-side">
+                <p class="mono">Before</p>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/bookmyshow/before/10-confirm-booking.webp" data-alt="Confirm booking, one person pays the full total">
+                  <span class="phone-frame phone-frame--pair">
+                    <img src="/assets/img/case-studies/bookmyshow/before/10-confirm-booking.webp" width="900" height="2010" alt="Confirm booking, one person pays the full total" loading="lazy" />
+                  </span>
+                </button>
+              </div>
+              <div class="ba-side">
+                <p class="mono">After</p>
+                <button type="button" class="ba-open" data-full="/assets/img/case-studies/bookmyshow/after/07-done.webp" data-alt="All paid, each friend has a ticket">
+                  <span class="phone-frame phone-frame--pair">
+                    <img src="/assets/img/case-studies/bookmyshow/after/07-done.webp" width="780" height="1688" alt="All paid, each friend has a ticket" loading="lazy" />
+                  </span>
+                </button>
+              </div>
+            </div>
+            <p class="ba-caption"><em>Before: 10 · After: 07</em></p>
+          </article>
+        </section>
+
+        <section class="read-section" id="section-7">
+          <h2>7. Measuring success</h2>
+          <div class="metric-grid">
+            <article class="metric-card">
+              <p class="mono">Primary</p>
+              <p>% of group booking attempts (3+ seats) that end in a fully paid booking</p>
+            </article>
+            <article class="metric-card">
+              <p class="mono">Supporting</p>
+              <p>Seats per booking · Time from first seat paid to all seats paid · Hold-extension take rate</p>
+            </article>
+            <article class="metric-card">
+              <p class="mono">Guardrails</p>
+              <p>Held seats released unsold · Show occupancy for pilot shows · Payment failures · Support complaints · Holds that never convert (abuse)</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="read-section" id="section-8">
+          <h2>8. Rollout and assumptions</h2>
+          <ul>
+            <li><strong>Pilot scope:</strong> an A/B test with a small cohort, run only at venues that already allow cancellation, or at partner cinemas that agree to the pilot.</li>
+            <li><strong>Why those venues:</strong> cinemas set cancellation rules, not BookMyShow. The showtimes screen already has a "Cancellable" filter, so these venues exist today.</li>
+          </ul>
+          <div class="rollout">
+            <article class="rollout-card">
+              <h3>V1 (free hold + split)</h3>
+              <p><strong>V1 first</strong> (free 10-minute hold + split link).</p>
+            </article>
+            <p class="rollout-arrow">only if V1 works</p>
+            <article class="rollout-card">
+              <h3>V2 (paid extension)</h3>
+              <p><strong>V2</strong> (paid extensions) only if V1 lifts group completion.</p>
+            </article>
+          </div>
+          <ul>
+            <li><strong>Partner dependency:</strong> longer holds and any fee share need cinema agreement.</li>
+            <li data-draft>Success target: set after user chats</li>
+          </ul>
+        </section>
+
+        <section class="read-section" id="section-9">
+          <h2>9. Risks</h2>
+          <ul>
+            <li><strong>Blocked inventory:</strong> long holds could keep seats from other buyers. Mitigation: long holds only on shows with spare seats, a cap on held seats.</li>
+            <li><strong>Abuse and touting:</strong> people could hold seats to resell. Mitigation: organiser pays first, a hold limit per account, no long holds close to showtime.</li>
+            <li><strong>Payment failures:</strong> more payers means more chances to fail. Mitigation: UPI first, clear retry, organiser can cover.</li>
+            <li><strong>Fee backlash:</strong> a hold fee could feel like another charge. Mitigation: 10 minutes stay free, and the fee is shown clearly before choosing.</li>
+          </ul>
+        </section>
+
+        <section class="read-section" id="section-10">
+          <h2>10. What I learned</h2>
+          <ul>
+            <li>With a strong product, start by explaining why it works the way it does. Then find the segment it underserves.</li>
+            <li>Reusing an existing system (the payment lock) makes an idea cheaper, safer and easier to sell internally.</li>
+            <li>Splitting a feature into V1 and V2 separates "is this valuable?" from "will people pay for it?".</li>
+          </ul>
+        </section>
+
+        <p class="read-disclaimer">Independent concept work. Not affiliated with BookMyShow. Redesign screens use dummy data.</p>
+
+        <nav class="read-end" aria-label="More case studies">
+          <a href="/case-studies/digilocker.html">Previous: DigiLocker</a>
+          <p class="read-next">Next case study <a href="/case-studies/cultfit.html">Cult.fit</a></p>
+          <a href="/#cases">Back to all case studies</a>
+        </nav>
+      </main>
+    </div>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">Close</button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous image">←</button>
+      <img id="lightbox-image" alt="" />
+      <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next image">→</button>
+    </dialog>
+
+    <script src="/assets/js/main.js"></script>
+    <script src="/assets/js/case-study.js?v=4"></script>
+  </body>
+</html>
